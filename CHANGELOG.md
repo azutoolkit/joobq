@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.8.3
+
+A patch release with one change at load: `require "joobq"` no longer replaces an application's `Log` setup unless `LOG_LEVEL` is set.
+
 ### Changed
 
 - **Loading JoobQ no longer resets the application's `Log` setup.** `require "joobq"` called `Log.setup_from_env`

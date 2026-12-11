@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Loading JoobQ no longer resets the application's `Log` setup.** `require "joobq"` called `Log.setup_from_env`
+  unconditionally, which replaced the backends and levels of an application that had configured `Log` before the
+  require (its formatter was lost and its `debug` lines dropped). It now does so only when `LOG_LEVEL` is set and not
+  blank. Nothing changes for a program that sets `LOG_LEVEL`, or that sets nothing up: Crystal's default is the same
+  `info` on standard output. A program that configures `Log` itself and relied on JoobQ to put it back to `info` on
+  standard output at load must do that itself.
+
 ## 0.8.2
 
 A patch release with one default that changes: YAML `schedulers:` entries now fire in Core (see Changed; a process that fires its own YAML entries, like JoobQUI's worker, must set `fire_yaml_schedulers = false`). It also fixes the cron validator, which rejected `*/N` steps, and deprecates `config.timeout`.

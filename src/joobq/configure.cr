@@ -21,8 +21,10 @@ module JoobQ
   # JoobQ::Configure.instance.queue "my_queue", 5, MyJob, {limit: 10, period: 1.minute}
   # ```
   class Configure
-    # Only setup from env if CRYSTAL_LOG_LEVEL is set and not empty
-    Log.setup_from_env(default_level: :info)
+    # `LOG_LEVEL` sets the level of every source when JoobQ is loaded. Without it nothing is set up here: an
+    # application that configured `Log` before requiring JoobQ keeps its backends and levels, and one that
+    # configured nothing has Crystal's default (`info`, standard output).
+    Log.setup_from_env if ENV["LOG_LEVEL"]?.presence
 
     # Properties and Getters
     # The one queue registry, shared with `JoobQ.queues` and `QueueFactory.queues` (the same Hash, not a copy).

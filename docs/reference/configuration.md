@@ -67,7 +67,7 @@ Searched in order: `./joobq.yml`, `./config/joobq.yml`, `./config/joobq.yaml`, `
 | `JOOBQ_PAYLOAD_KEYS`, `JOOBQ_PAYLOAD_KEY` | none | `id:key` entries (first one seals) for `encrypted_property` |
 | `JOOBQ_TRAP_SIGNALS` | on | `0`, `false`, `no`: `forge` installs no signal handlers |
 | `JOOBQ_EVENTS_MAX_BYTES` | 64 MiB | Byte cap of the `joobq:v1:events` stream (also capped near 50,000 entries); `0` turns the byte cap off |
-| `LOG_LEVEL` | `info` | Read by `Log.setup_from_env` |
+| `LOG_LEVEL` | none | When set, loading JoobQ sets `Log` up from it (`Log.setup_from_env`: every source, standard output), which replaces a `Log.setup` made before `require "joobq"`: configure `Log` after the require to keep your own. When unset, JoobQ leaves `Log` alone: your own `Log.setup` is kept, and without one Crystal logs `info` and above to standard output |
 | `JOOBQ_PRO_LICENSE` | none | Pro licence key |
 | `JOOBQ_PRO_BUILD_ID` | none | Build id of a Pro workflow worker |
 | `CRYSTAL_WORKERS` | Crystal's | Crystal runtime threads (multithreaded builds); JoobQ does not read it |

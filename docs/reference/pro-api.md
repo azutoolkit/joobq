@@ -1,5 +1,5 @@
 ---
-description: The public Crystal API of JoobQ Pro 0.2.4 beyond the workflow DSL: the workflow worker and client, schedules, rate limits, batches, unique jobs, metrics and licensing.
+description: "The public Crystal API of JoobQ Pro 0.2.4 beyond the workflow DSL: the workflow worker and client, schedules, rate limits, batches, unique jobs, metrics and licensing."
 ---
 
 # Pro API

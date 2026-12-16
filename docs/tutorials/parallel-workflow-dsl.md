@@ -70,7 +70,7 @@ end
 crystal run src/checkout.cr
 ```
 
-After the licence warning (if you have no `JOOBQ_PRO_LICENSE`), you should see:
+You should see:
 
 ```
 Receipt: Processed order 42

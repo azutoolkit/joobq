@@ -8,19 +8,18 @@ description: Add the Pro shard to an application that already uses JoobQ Core, a
 
 ## Prerequisites
 
-- An application on JoobQ Core 0.5.6.
-- Read access to the private `azutoolkit/joobq-pro` repository; keep the Git credentials in your credential manager or CI secrets, not in the dependency URL.
-- A Pro licence key for production (`JOOBQ_PRO_LICENSE`). Without one, Pro logs a warning and still works.
+- An application on JoobQ Core 0.8.0 or newer (below 0.9.0).
+- Nothing else: JoobQ Pro 0.9.0 is MIT-licensed and free, and it has no licence key.
 
 ## Steps
 
-1. Replace the `joobq` dependency with `joobq_pro`, which requires `joobq >= 0.5.6, < 0.6.0`:
+1. Replace the `joobq` dependency with `joobq_pro`, which requires `joobq >= 0.8.0, < 0.9.0`:
 
    ```yaml
    dependencies:
      joobq_pro:
        github: azutoolkit/joobq-pro
-       version: "= 0.2.4"
+       version: ~> 0.9.0
    ```
 
 2. Run `shards install` and commit `shard.lock`.
@@ -31,14 +30,13 @@ description: Add the Pro shard to an application that already uses JoobQ Core, a
    require "joobq_pro"
    ```
 
-4. Give the process its licence key through your secret manager: `JOOBQ_PRO_LICENSE`.
-5. Switch on one feature: a [workflow](build-and-run-workflows.md), a [rate limit](rate-limit-a-job-class.md), or the metrics middleware (`config.middlewares.unshift(JoobQPro::Middleware::Metrics.instance)`).
-6. On shutdown, stop Pro before Core: `JoobQPro.shutdown`, then `JoobQ.shutdown`.
+4. Switch on one feature: a [workflow](build-and-run-workflows.md), a [rate limit](rate-limit-a-job-class.md), or the metrics middleware (`config.middlewares.unshift(JoobQPro::Middleware::Metrics.instance)`).
+5. On shutdown, stop Pro before Core: `JoobQPro.shutdown`, then `JoobQ.shutdown`.
 
 ## Verify
 
-- `shards install` lists `joobq (0.5.6)` and `joobq_pro (0.2.4)`.
-- At boot, with no licence key, the log shows `JoobQ Pro is running without a valid license.`; with a valid key it does not.
+- `shards install` lists `joobq` at a 0.8 release and `joobq_pro (0.9.0)`.
+- At boot the log shows no licence warning: Pro 0.9.0 reads no licence key (`JOOBQ_PRO_LICENSE` is ignored).
 - Run [Your first Pro workflow](../tutorials/first-pro-workflow.md): it prints `Processed order 42`.
 
 ## See also

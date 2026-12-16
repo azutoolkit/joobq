@@ -6,7 +6,7 @@ description: What the open-source core, the Pro shard and the JoobQUI console ea
 
 *Explanation · Core · Pro · JoobQUI*
 
-JoobQ comes in three layers that stack: the open-source `joobq` shard runs jobs, the `joobq_pro` shard adds durable workflows and coordination on top of it, and JoobQUI is a self-hosted console and API that operates both. You can start with Core alone and add the others without rewriting your jobs.
+JoobQ comes in three layers that stack, all MIT-licensed and free: the open-source `joobq` shard runs jobs, the `joobq_pro` shard adds durable workflows and coordination on top of it, and JoobQUI is a self-hosted console and API that operates both. You can start with Core alone and add the others without rewriting your jobs.
 
 ## When to use it
 
@@ -27,7 +27,7 @@ flowchart LR
   SDK[Python, TypeScript, Go, ... workers] -->|HTTPS| UI
 ```
 
-Pro requires Core (`joobq >= 0.5.6, < 0.6.0` for Pro 0.2.4) and uses the same Redis. JoobQUI reads and writes the same Redis keys as your workers, and keeps accounts, tokens and the audit log in PostgreSQL.
+Pro requires Core (`joobq >= 0.8.0, < 0.9.0` for Pro 0.9.0) and uses the same Redis. JoobQUI reads and writes the same Redis keys as your workers, and keeps accounts, tokens and the audit log in PostgreSQL.
 
 ## Example
 
@@ -42,25 +42,14 @@ dependencies:
 ```
 
 ```yaml
-# Pro (a private repository: you need read access); it brings joobq with it
+# Pro; it brings joobq with it
 dependencies:
   joobq_pro:
     github: azutoolkit/joobq-pro
-    version: "= 0.2.4"
+    version: ~> 0.9.0
 ```
 
-A Pro program without `JOOBQ_PRO_LICENSE` still runs (with `CRYSTAL_ENV` or `JOOBQ_ENV` set to `development` or `test`, Pro treats itself as licensed and prints no warning). Output of `LOG_LEVEL=warn crystal run first_workflow.cr` with no licence key:
-
-```
-2026-11-06T01:27:09.734679Z   WARN - joobq_pro.license: No license key found. Set JOOBQ_PRO_LICENSE environment variable.
-2026-11-06T01:27:09.734692Z   WARN - joobq_pro.license: Purchase a license at https://joobq.dev/pricing
-2026-11-06T01:27:09.734703Z   WARN - joobq_pro.license: ======================================================================
-2026-11-06T01:27:09.734704Z   WARN - joobq_pro.license: JoobQ Pro is running without a valid license.
-2026-11-06T01:27:09.734704Z   WARN - joobq_pro.license: Pro features will work but this is not licensed for production use.
-2026-11-06T01:27:09.734705Z   WARN - joobq_pro.license: Purchase a license at https://joobq.dev/pricing
-2026-11-06T01:27:09.734705Z   WARN - joobq_pro.license: ======================================================================
-Processed order 42
-```
+A Pro program needs nothing else: Pro 0.9.0 has no licence key, reads no `JOOBQ_PRO_LICENSE` and prints no licence warning at boot.
 
 ## Options
 
@@ -77,16 +66,16 @@ Processed order 42
 
 The full, row-by-row list is the [feature matrix](../reference/compatibility.md).
 
-{% hint style="warning" %}
-**Pro licensing is soft today.** Without a valid `JOOBQ_PRO_LICENSE`, Pro logs the warning above and every feature still works. The licence knows two paid tiers, Pro and Enterprise (plus Trial); workflows (`workflow_engine`) and `alerting` are Enterprise features, but no code path refuses them.
+{% hint style="info" %}
+**JoobQ Pro 0.9.0 is MIT-licensed and free.** It has no licence key and no tiers: workflows, batches, unique jobs, rate limits, timeouts, metrics, alerting and log export work for everyone. `JOOBQ_PRO_LICENSE` is read by nothing.
 {% endhint %}
 
 {% hint style="info" %}
-**JoobQUI** is sold as self-hosted software that you run next to your Redis and PostgreSQL. The JoobQ portal (app.joobq.io) is where you buy the licence and get the licence token you set as `JOOBQUI_LICENSE`: see [Get a licence and connect your deployment](../how-to/README.md#production-ops).
+**JoobQUI 0.9.0 is MIT-licensed and free too.** You host it next to your own PostgreSQL and Redis; its setup page asks only for those two connections. There is no licence, no portal, no trial and no tiers.
 {% endhint %}
 
 ## Next steps
 
 - [Why JoobQ](why-joobq.md): what each layer is good at.
 - [Add Pro to an existing application](../how-to/add-pro.md).
-- [Deploy self-hosted JoobQUI](https://joobq-website.onrender.com/docs/how-to/deploy-licensed-self-hosted).
+- [Deploy self-hosted JoobQUI](https://www.joobq.io/docs/).

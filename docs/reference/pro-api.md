@@ -1,5 +1,5 @@
 ---
-description: "The public Crystal API of JoobQ Pro 0.2.4 beyond the workflow DSL: the workflow worker and client, schedules, rate limits, batches, unique jobs, metrics and licensing."
+description: "The public Crystal API of JoobQ Pro 0.2.4 beyond the workflow DSL: the workflow worker and client, schedules, rate limits, batches, unique jobs and metrics."
 ---
 
 # Pro API
@@ -72,14 +72,14 @@ The DSL that defines workflows has its own page: [Workflow DSL](workflow-dsl.md)
 
 Both need a `JoobQ::Delivery::Runtime`.
 
-## Metrics and licensing
+## Metrics and shutdown
 
 | Member | Description |
 | --- | --- |
 | `JoobQPro::Middleware::Metrics.instance` | Add to `config.middlewares`; registers `GET /joobq/queues`, `/joobq/metrics`, `/joobq/percentiles`, `/joobq/alerts` and `POST /joobq/alerts/:id/acknowledge` on Core's management API |
 | `JoobQPro.shutdown(timeout = 15.seconds) : Bool` | Stops workflow workers and the metrics collector; call it before `JoobQ.shutdown` |
-| `JoobQPro.licensed?`, `.license`, `.tier`, `.feature?(name)` | Licence state from `JOOBQ_PRO_LICENSE` |
-| `JoobQPro::LicenseTier` | `Pro`, `Enterprise`, `Trial` |
+
+Pro 0.9.0 has no licensing API: `JoobQPro.init`, `.validate_license`, `.licensed?`, `.license`, `.feature?`, `.tier`, `.with_feature`, `JoobQPro::LicenseTier` and `JoobQPro::LicenseError` were removed, and the error codes JQ-601 to JQ-605 are retired (never reused).
 
 ## See also
 

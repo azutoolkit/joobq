@@ -6,7 +6,7 @@ description: Run one activity through the Pro workflow engine and read its resul
 
 *Tutorial · Pro*
 
-You will define a one-step workflow, start a run for order 42, and print the run's result. You need Crystal 1.22 or newer, a Redis server on `localhost:6379`, and read access to the `azutoolkit/joobq-pro` repository.
+You will define a one-step workflow, start a run for order 42, and print the run's result. You need Crystal 1.22 or newer, and a Redis server on `localhost:6379`.
 
 {% stepper %}
 {% step %}
@@ -25,7 +25,7 @@ version: 0.1.0
 dependencies:
   joobq_pro:
     github: azutoolkit/joobq-pro
-    version: "= 0.2.4"
+    version: ~> 0.9.0
 ```
 {% endcode %}
 
@@ -45,8 +45,8 @@ I: Fetching https://github.com/ysbaddaden/pool.git
 I: Installing pool (0.2.4)
 I: Installing redis (2.9.1)
 I: Installing cron_parser (0.4.0)
-I: Installing joobq (0.5.6)
-I: Installing joobq_pro (0.2.4)
+I: Installing joobq (0.8.3)
+I: Installing joobq_pro (0.9.0)
 I: Writing shard.lock
 ```
 {% endstep %}
@@ -102,7 +102,7 @@ end
 crystal run src/workflow.cr
 ```
 
-Without a `JOOBQ_PRO_LICENSE`, Pro first prints a licence warning. Then you should see:
+You should see:
 
 ```
 Processed order 42

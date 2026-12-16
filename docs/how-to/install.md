@@ -8,9 +8,8 @@ description: Install Crystal, Redis and the JoobQ shards, and check that each on
 
 ## Prerequisites
 
-- Crystal 1.22 or newer and Shards (both `joobq` 0.5.6 and `joobq_pro` 0.2.4 declare `crystal: ">= 1.22.0"`).
+- Crystal 1.22 or newer and Shards (both `joobq` 0.5.6 and `joobq_pro` 0.9.0 declare `crystal: ">= 1.22.0"`).
 - A Redis server your workers can reach. JoobQ connects to `localhost:6379` unless `REDIS_URL` or `REDIS_HOST`/`REDIS_PORT` say otherwise.
-- For Pro: read access to the private `azutoolkit/joobq-pro` repository, with Git credentials configured on the machine that runs `shards install`.
 
 ## Steps
 
@@ -23,13 +22,13 @@ description: Install Crystal, Redis and the JoobQ shards, and check that each on
        version: "= 0.5.6"
    ```
 
-   For Pro, add `joobq_pro` instead; it brings the matching `joobq` with it:
+   For Pro (MIT, free, no licence key), add `joobq_pro` instead; it brings the matching `joobq` (`>= 0.8.0, < 0.9.0` for Pro 0.9.0) with it:
 
    ```yaml
    dependencies:
      joobq_pro:
        github: azutoolkit/joobq-pro
-       version: "= 0.2.4"
+       version: ~> 0.9.0
    ```
 
 2. Install, and commit the resulting `shard.lock`:
@@ -46,7 +45,7 @@ description: Install Crystal, Redis and the JoobQ shards, and check that each on
 
 ## Verify
 
-- `shards install` prints `I: Installing joobq (0.5.6)` (and `I: Installing joobq_pro (0.2.4)` for Pro), then `I: Writing shard.lock`.
+- `shards install` prints `I: Installing joobq (0.5.6)` (for Pro, a `joobq` 0.8 release and `I: Installing joobq_pro (0.9.0)`), then `I: Writing shard.lock`.
 - `redis-cli -u "$REDIS_URL" ping` answers `PONG`.
 - Run [Your first background job](../tutorials/first-background-job.md): it prints `Processed order 42`.
 

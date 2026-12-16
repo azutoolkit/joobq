@@ -80,8 +80,8 @@ Next: the [first background job tutorial](docs/tutorials/first-background-job.md
 | --- | --- | --- |
 | Jobs, retries, dead letters and cron in a Crystal application | This shard | MIT, free |
 | Workers in Python, TypeScript, Ruby, Go, Rust, Java, PHP, .NET or Elixir, on queues every language shares | The [JoobQ SDKs](https://www.joobq.io/languages) | SDKs are MIT; they connect to a JoobQUI server |
-| Durable workflows, sagas with compensation, batches, unique jobs, rate limits | [JoobQ Pro](https://www.joobq.io/workflows) | Commercial, included with every JoobQUI licence |
-| A console for operators: live queues, dead-letter triage, roles, audit log | [JoobQUI](https://www.joobq.io/console), self-hosted on your servers | Commercial, 14-day trial without a card |
+| Durable workflows, sagas with compensation, batches, unique jobs, rate limits | [JoobQ Pro](https://www.joobq.io/workflows) | MIT, free, no licence key |
+| A console for operators: live queues, dead-letter triage, roles, audit log | [JoobQUI](https://www.joobq.io/console), self-hosted on your PostgreSQL and Redis | MIT, free, no licence key |
 
 [![The JoobQUI console: live throughput, latency percentiles, queues and dead letters](./joobqui-console.webp)](https://www.joobq.io/console)
 
@@ -102,12 +102,11 @@ composer require azutoolkit/joobq             # PHP
 Java, .NET and Elixir are in the [SDK install guide](https://www.joobq.io/docs/develop/).
 
 - [Start a server and run your first worker](https://www.joobq.io/docs/quickstart.html)
-- [What is open source and what a licence adds](https://www.joobq.io/comparison)
-- [Pricing](https://www.joobq.io/pricing): one flat price per deployment; workers, accounts and jobs are not counted
+- [How JoobQ, JoobQ Pro and JoobQUI compare](https://www.joobq.io/comparison)
 
 ## Overview
 
-Start with the **[unified JoobQ and JoobQ Pro documentation](docs/README.md)**: released-version quick starts, Core concepts, Pro workflows, configuration, and recovery guides. [Adding Pro](docs/how-to/add-pro.md) explains repository access, the compatible dependency pair, and feature setup.
+Start with the **[unified JoobQ and JoobQ Pro documentation](docs/README.md)**: released-version quick starts, Core concepts, Pro workflows, configuration, and recovery guides. [Adding Pro](docs/how-to/add-pro.md) explains the compatible dependency pair and feature setup.
 
 For workflows, follow the [typed DSL quick start](docs/tutorials/first-pro-workflow.md), available since **JoobQ Pro v0.2.2**, then explore [sequential and parallel flows](docs/tutorials/parallel-workflow-dsl.md). The authoring API remains a preview; existing constructors remain supported.
 

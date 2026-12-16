@@ -8,7 +8,7 @@ description: Run a separate worker service with explicit startup and shutdown ow
 
 ## Prerequisites
 
-- The worker's code in a project with a committed `shard.lock`; for Pro, read access to the Pro repository at build time.
+- The worker's code in a project with a committed `shard.lock`.
 
 ## Steps
 

@@ -56,5 +56,4 @@ Each guide reaches one goal: prerequisites, steps and a check that it worked. Th
 * [Roll out worker builds](https://joobq-website.onrender.com/docs/how-to/zero-downtime-worker-builds) · Pro · JoobQUI
 * [Configure RBAC, SSO and MFA](https://joobq-website.onrender.com/docs/how-to/configure-rbac-sso-and-mfa) · JoobQUI
 * [Seal sensitive job payloads](https://joobq-website.onrender.com/docs/how-to/seal-sensitive-job-payloads) · Core · JoobQUI
-* [Deploy self-hosted JoobQUI](https://joobq-website.onrender.com/docs/how-to/deploy-licensed-self-hosted) · JoobQUI
-* [Get a licence and connect your deployment](https://joobq-website.onrender.com/docs/how-to/get-a-licence-and-connect) · JoobQUI
+* [Deploy self-hosted JoobQUI](https://www.joobq.io/docs/) · JoobQUI

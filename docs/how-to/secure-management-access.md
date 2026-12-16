@@ -9,7 +9,7 @@ description: Turn on Core's HTTP management API with bearer tokens for the roles
 ## Prerequisites
 
 - A worker process you start with `JoobQ.forge`.
-- A secret manager for the tokens. Pro repository access and `JOOBQ_PRO_LICENSE` are separate credentials; neither grants management access.
+- A secret manager for the tokens.
 
 ## Steps
 

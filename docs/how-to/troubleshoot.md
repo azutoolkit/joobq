@@ -26,7 +26,7 @@ The management API was enabled without any nonempty role token. Either disable t
 
 ## Pro cannot be installed or activated
 
-Verify private repository access in the same build environment running Shards. Keep tokens out of `shard.yml`. Check the Pro dependency graph and license configuration independently; these are different concerns. Follow [Adding Pro](add-pro.md).
+Check that the build environment running Shards can reach `github.com/azutoolkit/joobq-pro`, and that the dependency graph resolves: Pro 0.9.0 requires `joobq >= 0.8.0, < 0.9.0`. There is nothing to activate: Pro 0.9.0 is MIT-licensed and has no licence key. Follow [Adding Pro](add-pro.md).
 
 ## Compilation fails after an upgrade
 

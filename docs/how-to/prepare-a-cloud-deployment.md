@@ -13,7 +13,7 @@ description: Prepare a versioned worker artifact, runtime configuration, and clo
 
 ## Steps
 
-1. Keep repository credentials (for Pro) in the build system, and Redis credentials, application secrets and `JOOBQ_PRO_LICENSE` in runtime secret management.
+1. Keep Redis credentials and application secrets in runtime secret management.
 2. Inject `REDIS_URL` (a `rediss://` URL for TLS) and, for a private CA, mount it and set the trust options:
 
 ```sh

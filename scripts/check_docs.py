@@ -268,7 +268,7 @@ def main():
         print("\n".join(errors), file=sys.stderr)
         return 1
     if not pro_manifest(args.root.resolve()):
-        print(f"NOTE {PRO_NOT_CHECKED}: joobq-pro is private, so CI cannot check the version of the JoobQ Pro row of docs/reference/compatibility.md")
+        print(f"NOTE {PRO_NOT_CHECKED}: joobq-pro is a separate repository, so CI cannot check the version of the JoobQ Pro row of docs/reference/compatibility.md")
     print("PASS GitBook navigation, links, markup, and executable examples")
     return 0
 

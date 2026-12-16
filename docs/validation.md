@@ -19,7 +19,7 @@ cd ../../..
 python3 scripts/test_docs_examples.py --edition core
 ```
 
-For authorized Pro developers:
+For the Pro fixtures:
 
 ```sh
 cd examples/docs/pro
@@ -28,7 +28,7 @@ cd ../../..
 python3 scripts/test_docs_examples.py --edition pro
 ```
 
-Requirements: Crystal 1.22.1, Shards, Python 3.10+, Redis server, and the native libraries needed to build Crystal applications. Dependency installation requires network access and, for Pro, authorized repository access. The runner starts disposable loopback Redis with AOF, `appendfsync always`, and `noeviction`; it ignores inherited Redis and JoobQ environment settings. It never flushes your application Redis.
+Requirements: Crystal 1.22.1, Shards, Python 3.10+, Redis server, and the native libraries needed to build Crystal applications. Dependency installation requires network access. The runner starts disposable loopback Redis with AOF, `appendfsync always`, and `noeviction`; it ignores inherited Redis and JoobQ environment settings. It never flushes your application Redis.
 
 For the optional released CLI walkthrough (with an installed or built Azu CLI `v0.1.59`):
 
@@ -65,7 +65,7 @@ This creates a temporary project, generates the JoobQ setup and a typed job, run
 | `pro/observability.cr` | Completion/busy counters, Redis metrics collection, collector shutdown |
 | `pro/rate_limit.cr` | `RateLimitMiddleware` added by hand: at most two starts per window across four workers |
 
-Fragments marked as illustrative show an integration point; they are not standalone programs. The checker enforces that distinction. No private Pro implementation sources are copied into the public documentation.
+Fragments marked as illustrative show an integration point; they are not standalone programs. The checker enforces that distinction. No Pro implementation sources are copied into the public documentation.
 
 ## Validation record
 
@@ -76,13 +76,13 @@ The original book baseline (Core v0.5.1 / Pro v0.2.0) was validated locally on *
 - All **ten Mermaid diagrams** rendered to SVG using Mermaid **11.17.2** (installed with Mermaid CLI 11.12.0) in Chromium over a local HTTP preview. This is a syntax/render check, not a hosted GitBook preview.
 - Azu CLI source at `v0.1.59` (`dbf1cc5aa949cbbfc507eec87ae6bed83c2af2a0`) was built locally. The generator/operator walkthrough passed against the Core fixture, including the explicitly empty worker registry in this release. CLI build dependencies used the existing development installation; the Core/Pro example graphs were installed from their release constraints and locked separately.
 
-CI repeats Core fixtures in the public repository using Redis 8.0.6. The coordinated Pro repository workflow runs Pro fixtures against the documented release with authorized access; public fork CI does not require private credentials. Hosted CI status belongs to the pull requests and must be checked before merge.
+CI repeats Core fixtures in the public repository using Redis 8.0.6. The coordinated Pro repository workflow runs Pro fixtures against the documented release; public fork CI needs no credentials. Hosted CI status belongs to the pull requests and must be checked before merge.
 
 These checks do not establish a production throughput guarantee, complete chaos coverage, deployment-specific TLS/failover behavior, or GitBook publication. Screenshot markers are editorial requests, not captured images. Mermaid rendering and GitBook sync status are reported separately.
 
 ## Workflow DSL release checks
 
-The fixtures are pinned to **Core v0.5.6** and **Pro v0.2.4** (release commit `7e9a0a565f22f35d9fab455becc9dad065a94fa3`, which requires Core `>= 0.5.6, < 0.6.0`); `--pro-source` checks that commit. The records below describe the earlier v0.2.2 baseline. The [DSL guide](tutorials/parallel-workflow-dsl.md) and the workflow fixtures were first written against **Pro v0.2.2**, release commit `92879b94a3be2580e749f3a0acc829b9276040dc`. `examples/docs/pro/workflow_dsl.cr` is checked against the book and Pro's example (apart from the local source require). The private Pro documentation workflow pins this release, compiles all eight Pro fixture programs, and runs them against disposable Redis. The public Core job never needs private Pro access.
+The fixtures are pinned to **Core v0.5.6** and **Pro v0.2.4** (release commit `7e9a0a565f22f35d9fab455becc9dad065a94fa3`, which requires Core `>= 0.5.6, < 0.6.0`); `--pro-source` checks that commit. The records below describe the earlier v0.2.2 baseline. The [DSL guide](tutorials/parallel-workflow-dsl.md) and the workflow fixtures were first written against **Pro v0.2.2**, release commit `92879b94a3be2580e749f3a0acc829b9276040dc`. `examples/docs/pro/workflow_dsl.cr` is checked against the book and Pro's example (apart from the local source require). The private Pro documentation workflow pins this release, compiles all eight Pro fixture programs, and runs them against disposable Redis. The public Core job never needs private Pro access. Pro 0.9.0 (MIT, no licence key) is the documented release; the Pro fixtures have not been run against it yet.
 
 Validated locally on **October 30, 2026** with Crystal **1.22.1** and Redis **8.0.2**: all **eleven** fixture programs present at that revision passed (three Core, eight Pro), including approval/query, compensation, a separate producer/worker probe, coordination, observability, retry/DLQ/replay, and SIGTERM shutdown. Dependencies were installed from the frozen Core v0.5.1 and Pro v0.2.2 fixture graphs. The GitBook checker and its five regression tests passed. All 17 Mermaid diagrams rendered in Chromium with Mermaid 11.17.2. The Kubernetes manifest parsed successfully, with matching selectors, volume references, and shutdown budget checks; it was not applied to a cluster. The systemd unit and managed-cloud topology remain deployment recipes to validate in your own environment.
 
@@ -102,7 +102,7 @@ python3 lib/joobq/scripts/run_integration.py --probe /tmp/workflow-dsl-example
 
 ## Source accuracy audit
 
-This audit uses the exact [documented releases](reference/compatibility.md), not current `master`. The new task guides cover Jobs, Queues, Scheduling, Configuration, Workers, Clients, and Workflows. Source links below are pinned; Pro links require repository access.
+This audit uses the exact [documented releases](reference/compatibility.md), not current `master`. The new task guides cover Jobs, Queues, Scheduling, Configuration, Workers, Clients, and Workflows. Source links below are pinned.
 
 | Documented behavior | Implementation evidence |
 | --- | --- |
@@ -125,7 +125,7 @@ The lifecycle fixture now checks reader-only authorization and rejects reader mu
 
 ## Maintaining the book
 
-Keep every page in `SUMMARY.md`, preserve existing URLs where practical, and update the compatibility matrix when changing dependencies. Use titled code blocks, focused hints, and diagrams where they explain a boundary. Keep credentials, private internals, and licensing implementation out of public examples.
+Keep every page in `SUMMARY.md`, preserve existing URLs where practical, and update the compatibility matrix when changing dependencies. Use titled code blocks, focused hints, and diagrams where they explain a boundary. Keep credentials and private internals out of public examples.
 
 Generate Crystal API reference output into ignored `docs/api/` (for example, `crystal docs --output docs/api`), rather than mixing generated HTML with authored GitBook pages.
 

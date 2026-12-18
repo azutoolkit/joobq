@@ -27,7 +27,7 @@ version: 0.1.0
 dependencies:
   joobq:
     github: azutoolkit/joobq
-    version: "= 0.5.6"
+    version: ~> 0.8
 ```
 {% endcode %}
 

@@ -20,7 +20,7 @@ GROUPS = {
     "code": ["src/*", "spec/*", "config/*", "shard.yml", "shard.lock", ".tool-versions", "scripts/run_integration.py",
              "scripts/redis_restart_smoke.py", "scripts/redis_outage_smoke.py", "scripts/crash_recovery_smoke.py", "scripts/leased_process_probe.py", ".github/scripts/*", WORKFLOW] + REDIS + SPECS + IMAGE,
     # docs/ navigation, links, markup, Git Sync files, and that the docs quote the examples verbatim
-    "book": ["docs/*", "examples/docs/*", "scripts/check_docs.py", "scripts/test_check_docs.py", ".gitbook.yaml", "gitbook-docs.yaml", WORKFLOW],
+    "book": ["docs/*", "examples/docs/*", "scripts/check_docs.py", "scripts/test_check_docs.py", "scripts/check_versions.cr", ".gitbook.yaml", "gitbook-docs.yaml", WORKFLOW],
     # the documentation programs, run against the released Core graph
     "examples": ["examples/docs/*", "scripts/test_docs_examples.py", WORKFLOW] + REDIS + IMAGE,
     "image": IMAGE,

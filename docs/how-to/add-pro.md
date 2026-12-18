@@ -20,7 +20,7 @@ description: Add the Pro shard to an application that already uses JoobQ Core, a
    dependencies:
      joobq_pro:
        github: azutoolkit/joobq-pro
-       version: "= 0.2.4"
+       version: ~> 0.8
    ```
 
 2. Run `shards install` and commit `shard.lock`.

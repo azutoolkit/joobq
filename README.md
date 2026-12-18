@@ -248,7 +248,7 @@ dependencies:
 
 Then run:
 
-```crystal
+```sh
 shards install
 ```
 
@@ -260,14 +260,15 @@ require "joobq"
 
 ### Environment Variables
 
-```crystal
+```sh
 REDIS_HOST=localhost
 REDIS_PORT=6379
 REDIS_POOL_SIZE=500
 REDIS_POOL_TIMEOUT=5.0
 REDIS_PASS=somepass
 REDIS_URL=rediss://user:password@redis.example.com:6380/0 # see "Connecting with a URL"
-REDIS_TIMEOUT=0.2
+REDIS_CONNECT_TIMEOUT=5.0
+REDIS_COMMAND_TIMEOUT=5.0
 JOOBQ_EVENTS_MAX_BYTES=67108864
 JOOBQ_PAYLOAD_KEYS=2026a:<64 hex digits>,2025:<64 hex digits> # see "Encrypting Job Arguments"
 ```
@@ -293,7 +294,9 @@ JoobQ.configure do
   queue "default", 10, EmailJob
 
   scheduler do
-    cron("*/1 * * * *") { # Do Something }
+    cron("*/1 * * * *") do
+      # Do Something
+    end
     every 1.hour, EmailJob, email_address: "john.doe@example.com"
   end
 end
@@ -313,7 +316,7 @@ The `JoobQ::Configure` struct provides several properties that can be customized
 - `retries`: The number of retries for a job. Defaults to `3`.
 - `expires`: The expiration time for a job. Defaults to `3.days`.
 - `timeout`: Deprecated. Not enforced: JoobQ Core does not stop a job that runs longer, and setting it (YAML `timeout`, `JOOBQ_TIMEOUT` or `config.timeout =`) logs one warning per process saying so. Its only reader is JoobQ Pro, whose `Job#with_timeout` uses it as the default limit. Defaults to `2.seconds`.
-- `failed_ttl`: The time-to-live for failed jobs. Defaults to `3.milliseconds`.
+- `failed_ttl`: The time-to-live for failed jobs. Defaults to `7.days`.
 - `dead_letter_ttl`: The time-to-live for jobs in the dead letter queue. Defaults to `7.days`.
 - `job_registry`: An instance of `JobSchemaRegistry` for managing job schemas.
 - `store`: The store instance used for job storage and retrieval. Defaults to `RedisStore`.
@@ -332,7 +335,9 @@ JoobQ.configure do |config|
   queue "priority", 5, PriorityJob, throttle: { limit: 100, period: 1.minute }
 
   scheduler do
-    cron("*/1 * * * *") { # Do Something }
+    cron("*/1 * * * *") do
+      # Do Something
+    end
     every 1.hour, EmailJob, email_address: "john.doe@example.com"
   end
 end
@@ -379,7 +384,7 @@ schedules. Workers claim nothing once the shutdown has begun.
 Jobs put back run again from the start, possibly in another process while this one winds down, so they must be safe to
 run twice, as they must be after a crash. A process that is killed (`SIGKILL`) cannot do this; its jobs stay in its
 own processing list (`joobq:v1:processing:<queue>:<owner>`). Each process claims into its own list and publishes a
-heartbeat (the `joobq:v1:processing:owners` sorted set). Start-up recovery (`Queue#start`), the expired-job reaper and
+heartbeat (the `joobq:v1:processing-owners` sorted set). Start-up recovery (`Queue#start`), the expired-job reaper and
 `POST /joobq/queues/:name/reprocess` return **every** job a crashed or stopped process left in processing back to the
 head of its queue, in the order it was claimed, so it runs before newer work. Recovery reclaims a process's list only
 once that process's heartbeat has lapsed (`owner_ttl`, 30 seconds; the reaper looks every `reaper_interval`, 30 seconds, so recovery after a crash takes at most 60 seconds; both are configurable), so a process that starts beside live workers never
@@ -397,12 +402,17 @@ Queues are of type Hash(String, Queue(T)) where the name of the key matches the 
 ```crystal
 JoobQ.configure do
   queue name: "single", workers: 10, job: Job1, throttle: { limit: 20, period: 1.minute }
-  queue "example", 10, ExampleJob | FailJob
+  queue "example", 10, ExampleJob
+  queue "failures", 5, FailJob
 
   # Scheduling Recurring Jobs
   scheduler do
-    cron("*/1 * * * *") { # Do Something }
-    cron("*/5 20-23 * * *") { # Do Something }
+    cron("*/1 * * * *") do
+      # Do Something
+    end
+    cron("*/5 20-23 * * *") do
+      # Do Something
+    end
     every 1.hour, ExampleJob, x: 1
   end
 end
@@ -470,7 +480,8 @@ struct EmailJob
   # Number Of Retries for this job
   @retries = 0
   # Job Expiration
-  @expires = 1.days.total_seconds.to_i
+  # Job expiration: an absolute deadline in Unix milliseconds
+  @expires = 1.day.from_now.to_unix_ms
 
   # Initialize as normal with or without named tuple arguments
   def initialize(@email_address : String)
@@ -539,6 +550,9 @@ class ChargeJob
   encrypted_property card_token : String = ""
   encrypted_property billing : Hash(String, String)? = nil
 
+  def initialize(@order_id : Int64, @card_token : String)
+  end
+
   def perform
     charge(card_token) # plain text here
   end
@@ -566,12 +580,12 @@ Without that call the keys come from `JOOBQ_PAYLOAD_KEYS` (comma separated `id:k
 
 ## JoobQ HTTP Server
 
-The `APIServer` class provides a REST API to interact with the JoobQ job queue system. It listens for HTTP requests and handles job enqueuing, job registry retrieval, and queue metrics.
+The `JoobQ::APIServer` class provides a REST API to interact with the JoobQ job queue system. It listens for HTTP requests and handles job enqueuing, job registry retrieval, and queue metrics.
 
-To start the API server.
+`JoobQ.forge` starts it when `rest_api_enabled` is set; to start it yourself (it serves until stopped):
 
 ```crystal
-APIServer.start
+JoobQ::APIServer.start
 ```
 
 ### Rest API

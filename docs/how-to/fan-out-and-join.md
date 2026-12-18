@@ -14,7 +14,7 @@ description: Run independent workflow branches together and join them before con
 
 1. Put the independent steps in a `parallel` block, and steps that must run in order inside it in a `sequence`:
 
-<!-- illustrative: inside a workflow after a reserve step, with application-defined activities -->
+<!-- illustrative: Pro: inside a workflow after a reserve step, with application-defined activities -->
 ```crystal
 parallel do
   step :receipt, SendReceipt, input: output(:reserve)

@@ -10,7 +10,7 @@ These helpers build the existing `Definition` fields. They do not add a second e
 
 ## Scopes and conditions
 
-<!-- illustrative: declarations inside a workflow block with existing activity classes -->
+<!-- illustrative: Pro: declarations inside a workflow block with existing activity classes -->
 ```crystal
 parallel do
   scope :optional, timeout: 1.minute do
@@ -30,7 +30,7 @@ Native Crystal `if` and loops run while the definition is built. Use `only_if:` 
 
 ## Changes and version gates
 
-<!-- illustrative: declarations inside a workflow block -->
+<!-- illustrative: Pro: declarations inside a workflow block -->
 ```crystal
 change :pricing, min: 0, max: 1
 
@@ -44,7 +44,7 @@ The engine records version decisions in history. Preserve old paths until affect
 
 ## Queries and updates
 
-<!-- illustrative: declarations inside a workflow block -->
+<!-- illustrative: Pro: declarations inside a workflow block -->
 ```crystal
 query :payment, output(:charge)
 
@@ -63,7 +63,7 @@ Queries and updates can observe state before a referenced step finishes. Unlike 
 
 ## Continue as new
 
-<!-- illustrative: declaration inside a workflow block -->
+<!-- illustrative: Pro: declaration inside a workflow block -->
 ```crystal
 continue_as_new input: input,
   only_if: input(:repeat),

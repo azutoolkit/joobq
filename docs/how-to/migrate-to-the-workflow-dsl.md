@@ -14,7 +14,7 @@ description: Adopt the DSL without silently changing persisted identities or dep
 
 1. Write the DSL version, naming each activity with the name it was registered under (the DSL's default is the fully qualified class name), and pass `input: nil` where the old step had no input (an omitted DSL input is the workflow input):
 
-<!-- illustrative: conversion of an existing definition whose activity name is ChargeCard -->
+<!-- illustrative: Pro: conversion of an existing definition whose activity name is ChargeCard -->
 ```crystal
 Checkout = workflow "checkout", version: 1 do
   activity "ChargeCard", Payments::ChargeCard

@@ -21,12 +21,12 @@ class ChangedPaths(unittest.TestCase):
     def test_example_programs_run_the_book_and_the_examples(self):
         self.assertEqual(["book", "examples"], groups("examples/docs/core/first_job.cr"))
 
-    def test_source_runs_the_specs_only(self):
-        self.assertEqual(["code"], groups("src/joobq/worker.cr"))
-        self.assertEqual(["code"], groups("shard.yml"))
+    def test_source_runs_the_specs_and_the_docs_type_check(self):
+        self.assertEqual(["book", "code"], groups("src/joobq/worker.cr"))
+        self.assertEqual(["book", "code"], groups("shard.yml"))
 
     def test_files_nothing_reads_run_nothing(self):
-        self.assertEqual([], groups("README.md", "CHANGELOG.md", "design/audit.md", "benchmarks/legacy.cr", ".claude/agents/x.md", ".github/ISSUE_TEMPLATE/bug_report.md"))
+        self.assertEqual([], groups("CHANGELOG.md", "design/audit.md", "benchmarks/legacy.cr", ".claude/agents/x.md", ".github/ISSUE_TEMPLATE/bug_report.md"))
 
     def test_the_image_and_the_workflow_run_what_uses_them(self):
         self.assertEqual(["code", "examples", "image"], groups(".github/ci-image/TAG"))
@@ -70,7 +70,7 @@ class ChangedSinceLastSuccess(unittest.TestCase):
             paths = changed_paths.changed("HEAD")
         self.assertIn("src/worker.cr", paths)  # the deleted side of a rename is a code change
         self.assertIn("src/é.cr", paths)  # not C-quoted
-        self.assertEqual(["code"], groups(*paths))
+        self.assertEqual(["book", "code"], groups(*paths))
 
     def test_last_tested_asks_for_the_newest_successful_push_run(self):
         done = subprocess.CompletedProcess([], 0, stdout="abc123\n")

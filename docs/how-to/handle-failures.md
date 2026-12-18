@@ -16,7 +16,7 @@ description: Choose retries, compensation, and replay based on what actually hap
 2. For a failure that retrying cannot fix (a declined card, a deleted record), raise `JoobQ::NonRetryableError` or a subclass; in a workflow activity, `JoobQPro::Workflows::NonRetryableError`.
 3. In a workflow, set a retry policy on the step; `attempts:` counts the first attempt:
 
-<!-- illustrative: inside a workflow block with an application-defined ChargeCard activity -->
+<!-- illustrative: Pro: inside a workflow block with an application-defined ChargeCard activity -->
 ```crystal
 step :charge, ChargeCard,
   input: input,

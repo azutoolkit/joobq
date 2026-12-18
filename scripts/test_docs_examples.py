@@ -140,6 +140,10 @@ def run_example(name, expected, signal_after_output, workspace, env):
     print(f"PASS {name}: {time.monotonic() - started:.2f}s", flush=True)
 
 
+# Pro 0.8 refuses its features without a key: the Pro examples run with the caller's.
+PRO_LICENSE_VARIABLES = ("JOOBQ_PRO_LICENSE", "JOOBQ_PRO_LICENSE_FILE")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--edition", choices=CASES, required=True)
@@ -154,10 +158,11 @@ def main():
         if args.edition != "pro":
             parser.error("--pro-source requires --edition pro")
         commit = subprocess.check_output(["git", "-C", str(args.pro_source), "rev-parse", "HEAD"], text=True).strip()
-        if commit != "7e9a0a565f22f35d9fab455becc9dad065a94fa3":
-            parser.error("--pro-source must be the documented v0.2.4 release")
+        if commit != "493e4aec5725ad46f61372be7e31c59ca440e047":
+            parser.error("--pro-source must be the documented v0.8.0 release")
     env = {key: value for key, value in os.environ.items()
-           if not key.startswith(("REDIS_", "JOOBQ_")) and key not in ("RACK_ENV", "CRYSTAL_ENV")}
+           if (not key.startswith(("REDIS_", "JOOBQ_")) or key in PRO_LICENSE_VARIABLES)
+           and key not in ("RACK_ENV", "CRYSTAL_ENV")}
     with tempfile.TemporaryDirectory(prefix="joobq-docs-") as temporary:
         workspace = Path(temporary)
         lib = workspace / "lib"

@@ -36,6 +36,7 @@ end
 
 JoobQ.configure do |config|
   config.rest_api_enabled = false
+  config.retry_jitter = false
   queue "crm", 1, SyncCrmContactJob
   queue "payments", 1, ChargeCardJob
 end

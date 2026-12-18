@@ -8,7 +8,7 @@ description: Adopt the DSL without silently changing persisted identities or dep
 
 ## Prerequisites
 
-- Pro 0.2.4 (the DSL is in Pro since v0.2.2) and an existing `Definition.new` / `Step.*` / `register_activity` workflow; those APIs stay supported.
+- Pro 0.8 (the DSL is in Pro since v0.2.2) and an existing `Definition.new` / `Step.*` / `register_activity` workflow; those APIs stay supported.
 
 ## Steps
 

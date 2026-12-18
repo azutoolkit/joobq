@@ -36,7 +36,7 @@ end
 cd examples/docs/pro
 shards install --frozen
 cd ../../..
-python3 scripts/test_docs_examples.py --edition pro
+JOOBQ_PRO_LICENSE=<your key> python3 scripts/test_docs_examples.py --edition pro
 ```
 
 ## Verify

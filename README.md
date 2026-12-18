@@ -31,6 +31,7 @@ You need Crystal 1.22 or newer and a Redis 6.2 or newer server on `localhost:637
 dependencies:
   joobq:
     github: azutoolkit/joobq
+    version: ~> 0.8.3
 ```
 
 **2. Write a job and a worker** in `src/worker.cr`:
@@ -244,6 +245,7 @@ Add the following to your `shard.yml`:
 dependencies:
   joobq:
     github: azutoolkit/joobq
+    version: ~> 0.8.3
 ```
 
 Then run:
@@ -395,13 +397,13 @@ CHANGELOG.)
 
 ### Defining Queues
 
-Queues are of type Hash(String, Queue(T)) where the name of the key matches the name of the Queue.
+Queues are of type Hash(String, BaseQueue) where the name of the key matches the name of the Queue.
 
 **Example:**
 
 ```crystal
 JoobQ.configure do
-  queue name: "single", workers: 10, job: Job1, throttle: { limit: 20, period: 1.minute }
+  queue "single", 10, Job1, {limit: 20, period: 1.minute}
   queue "example", 10, ExampleJob
   queue "failures", 5, FailJob
 
@@ -684,7 +686,7 @@ curl -H "Authorization: Bearer $JOOBQ_API_READER_TOKEN" http://localhost:8080/jo
 curl http://localhost:8080/healthz
 curl http://localhost:8080/readyz
 
-# Enqueue a job (operator token)
+# Enqueue a job (operator token; the route is deprecated: prefer JoobQ.enqueue in your own code)
 curl -X POST http://localhost:8080/joobq/jobs \
   -H "Authorization: Bearer $JOOBQ_API_OPERATOR_TOKEN" \
   -H "Content-Type: application/json" \
@@ -817,14 +819,14 @@ For a UI or MCP client that separates review from execution, use the conditional
 
 ```crystal
 require "digest/sha256"
-store = JoobQ.store.as(JoobQ::RedisStore)
-dlq = JoobQ::DeadLetterQueue.new(store.redis)
+dlq = JoobQ::DeadLetterQueue.new
 entry = dlq.find(job_id) || raise "Job no longer in the DLQ"
 reviewed_digest = Digest::SHA256.hexdigest(entry.member)
 # Persist this digest with the operator's review, then execute later:
 outcome = dlq.redrive_reviewed(job_id, reviewed_digest)
 
 # Pause only if the queue is still unpaused at the Redis atomic update:
+store = JoobQ.store.as(JoobQ::RedisStore)
 changed = store.set_paused_reviewed("default", expected: false, paused: true)
 ```
 

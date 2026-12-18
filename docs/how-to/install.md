@@ -20,7 +20,7 @@ description: Install Crystal, Redis and the JoobQ shards, and check that each on
    dependencies:
      joobq:
        github: azutoolkit/joobq
-       version: "= 0.5.6"
+       version: ~> 0.8
    ```
 
    For Pro, add `joobq_pro` instead; it brings the matching `joobq` with it:
@@ -29,7 +29,7 @@ description: Install Crystal, Redis and the JoobQ shards, and check that each on
    dependencies:
      joobq_pro:
        github: azutoolkit/joobq-pro
-       version: "= 0.2.4"
+       version: ~> 0.8
    ```
 
 2. Install, and commit the resulting `shard.lock`:

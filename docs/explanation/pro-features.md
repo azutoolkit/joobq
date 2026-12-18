@@ -38,7 +38,7 @@ The two shard entries, as the documentation fixtures pin them:
 dependencies:
   joobq:
     github: azutoolkit/joobq
-    version: "= 0.5.6"
+    version: ~> 0.8
 ```
 
 ```yaml
@@ -46,7 +46,7 @@ dependencies:
 dependencies:
   joobq_pro:
     github: azutoolkit/joobq-pro
-    version: "= 0.2.4"
+    version: ~> 0.8
 ```
 
 A Pro program without `JOOBQ_PRO_LICENSE` still runs (with `CRYSTAL_ENV` or `JOOBQ_ENV` set to `development` or `test`, Pro treats itself as licensed and prints no warning). Output of `LOG_LEVEL=warn crystal run first_workflow.cr` with no licence key:

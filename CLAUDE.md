@@ -161,17 +161,21 @@ Expired -------+
 
 ## Redis Key Patterns
 
+Every key is under `joobq:v1:` (`JoobQ::Keys`, `src/joobq/keys.cr`): ask `Keys` for a name, never build the string.
+
 | Key | Purpose |
 |-----|---------|
-| `joobq:processing:{queue}` | Jobs being processed (list) |
-| `joobq:delayed_jobs` | Scheduled/retry jobs (sorted set) |
-| `joobq:dead_letter` | Failed jobs (sorted set) |
-| `joobq:stats:processed` | Per-queue counts (hash) |
-| `joobq:stats:completed` | Per-queue counts (hash) |
-| `joobq:retry_lock:{jid}` | Idempotent retry locks |
-| `joobq:error_counts` | Error counts (hash) |
-| `joobq:recent_errors` | Error contexts (hash) |
-| `joobq:queue:{queue}:paused` | Pause flag, shared across processes |
-| `joobq:queue:{queue}:config` | Desired concurrency + `set_at` (hash) |
-| `joobq:worker:{id}` / `joobq:workers` | Worker heartbeat (TTL'd JSON) / index (zset) |
-| `joobq:events` / `joobq:events:live` | Lifecycle event stream / pub-sub channel |
+| `joobq:v1:queue:{queue}` | Jobs waiting (list; RPUSH to the tail, claim from the head) |
+| `joobq:v1:processing:{queue}:{owner}` | Jobs one process is running (list; `joobq:v1:processing:{queue}` is the pre-0.6 shared list) |
+| `joobq:v1:processing-owners` | Process heartbeats (sorted set, score = last beat in ms) |
+| `joobq:v1:delayed_jobs` | Scheduled/retry jobs (sorted set) |
+| `joobq:v1:dead_letter` / `joobq:v1:dead_letter:counts` | Failed jobs (sorted set) / per-queue counts |
+| `joobq:v1:stats:{name}` | Counter hashes (`processed`, `completed`, ...; one field per queue, plus `global`); `stats:latency` |
+| `joobq:v1:retry_lock:{jid}` | Idempotent retry locks |
+| `joobq:v1:error_counts` / `recent_errors` / `error_index` | Error counts (hash) / error contexts / index |
+| `joobq:v1:paused:{queue}` | Pause flag, shared across processes |
+| `joobq:v1:config:{queue}` | Desired concurrency + `set_at` (hash) |
+| `joobq:v1:worker:{id}` / `joobq:v1:workers` | Worker heartbeat (TTL'd JSON) / index (zset) |
+| `joobq:v1:schedule:{entry}[:{tick}]` | Claims of YAML `schedulers:` ticks |
+| `joobq:v1:events` / `joobq:v1:events:live` | Lifecycle event stream / pub-sub channel |
+| `joobq:v1:delivery-bridge:{queue}` | Set while joobq-pro's leased delivery owns the queue |

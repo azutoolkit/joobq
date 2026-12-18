@@ -70,6 +70,7 @@ end
 
 JoobQ.configure do |config|
   config.rest_api_enabled = false
+  config.retry_jitter = false
   queue "crm", 1, SyncCrmContactJob
   queue "payments", 1, ChargeCardJob
 end
@@ -97,7 +98,7 @@ Dead letter (crm): CRM answered 503
 Dead letter (payments): card declined
 ```
 
-The gaps are 1.5, 3.0 and 5.1 seconds: the 1, 2 and 4 second backoffs plus the wait for the next check of the delayed set. Four attempts is the first run plus the default three retries. The example is checked against Core v0.5.6, whose delays are fixed; with jitter, the default from the next release (0.7.0), the second and third gaps vary between about 1 and 2 seconds and 1 and 4 seconds, and `config.retry_jitter = false` in the `configure` block gives the output above. The message of a `NonRetryableError` is shown as raised (0.7.0 alone appended its error code; 0.7.1 does not).
+The gaps are 1.5, 3.0 and 5.1 seconds: the 1, 2 and 4 second backoffs plus the wait for the next check of the delayed set. Four attempts is the first run plus the default three retries. `config.retry_jitter = false` keeps them fixed; with jitter, the default, the second and third gaps vary between about 1 and 2 seconds and 1 and 4 seconds. The message of a `NonRetryableError` is shown as raised.
 
 ## Options
 

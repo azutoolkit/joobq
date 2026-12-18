@@ -19,7 +19,7 @@ A job is a Crystal struct or class that includes `JoobQ::Job`: its properties ar
 ```mermaid
 stateDiagram-v2
   [*] --> Enqueued: enqueue
-  [*] --> Scheduled: delay / enqueue_at
+  [*] --> Scheduled: delay
   Scheduled --> Enqueued: due
   Enqueued --> Running: worker claims
   Running --> Completed: perform returns
@@ -61,7 +61,7 @@ JoobQ.configure do |config|
 end
 
 SendInvoiceEmailJob.enqueue(invoice_id: 1001_i64, email: "ada@example.com")
-stored = JSON.parse(JoobQ::RedisStore.instance.redis.lindex("invoices", 0).to_s)
+stored = JSON.parse(JoobQ["invoices"].jobs(1, 1).first)
 puts "Stored fields: #{stored.as_h.keys.sort.join(", ")}"
 puts "retries=#{stored["retries"]} status=#{stored["status"]}"
 JoobQ.forge

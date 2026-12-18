@@ -30,7 +30,7 @@ There is no inline `task` body or new `task` alias. Keep business logic in testa
 
 In this fragment, the activity classes belong to your application:
 
-<!-- illustrative: application-defined activities with compatible input and output types -->
+<!-- illustrative: Pro: application-defined activities with compatible input and output types -->
 ```crystal
 Checkout = workflow "checkout", timeout: 15.minutes do
   step :reserve, ReserveInventory

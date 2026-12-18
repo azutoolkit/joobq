@@ -15,7 +15,7 @@ description: Test business behavior, graph structure, and real worker execution 
 1. Test the business logic of each activity without Redis.
 2. Test the graph without workers: build the blueprint in a spec and check its steps and dependencies:
 
-<!-- illustrative: a spec for the checkout graph shown in the DSL reference -->
+<!-- illustrative: Pro: a spec for the checkout graph shown in the DSL reference -->
 ```crystal
 require "spec"
 require "../src/workflows/checkout"

@@ -35,7 +35,7 @@ Alert on these, from `/metrics`, your logs or your own counters:
 
 1. Start the new workers with their build id:
 
-<!-- illustrative: worker construction within the production entry point -->
+<!-- illustrative: Pro: worker construction within the production entry point -->
 ```crystal
 worker = JoobQPro::Workflows::Worker.new(
   activity_workers: 2, orchestrators: 1, scheduler: false,
@@ -44,7 +44,7 @@ worker = JoobQPro::Workflows::Worker.new(
 2. Start a canary run on that build with `client.start(..., build: "orders-2026-10-30")`, using a safe input, and check its result.
 3. Promote the build from an operator process configured for the same store:
 
-<!-- illustrative: reviewed promotion after the application's canary passes -->
+<!-- illustrative: Pro: reviewed promotion after the application's canary passes -->
 ```crystal
 client = JoobQPro::Workflows::Client.new
 client.promote_build("orders", "orders-2026-10-30")

@@ -25,7 +25,7 @@ Store the returned `jid` with your record; it is not a completion receipt, and a
 1. Create a `JoobQPro::Workflows::Client` after loading the same store configuration as the workers; it starts no workers.
 2. Start the run with a stable id, so a second start with that id is a no-op (`try_start` returns whether this call created it):
 
-<!-- illustrative: producer code after requiring joobq_pro and configuring the shared Redis store -->
+<!-- illustrative: Pro: producer code after requiring joobq_pro and configuring the shared Redis store -->
 ```crystal
 client = JoobQPro::Workflows::Client.new
 id, created = client.try_start("orders", 42_i64, id: "order-42-v1")

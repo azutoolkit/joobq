@@ -26,7 +26,7 @@ description: Add the Pro shard to an application that already uses JoobQ Core, a
 2. Run `shards install` and commit `shard.lock`.
 3. Require Pro where you required Core; your job classes and queues stay as they are:
 
-   <!-- illustrative: the application's boot file -->
+   <!-- illustrative: Pro: the application's boot file -->
    ```crystal
    require "joobq_pro"
    ```

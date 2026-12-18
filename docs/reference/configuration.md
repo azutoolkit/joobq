@@ -42,7 +42,7 @@ Searched in order: `./joobq.yml`, `./config/joobq.yml`, `./config/joobq.yaml`, `
 
 | Key under `joobq:` | Contents |
 | --- | --- |
-| `settings` | `default_queue`, `retries`, `retry_jitter`, `expires`, `timeout`, `failed_ttl`, `dead_letter_ttl`, `worker_batch_size`, `owner_ttl`, `reaper_interval`, `timezone`, `fire_yaml_schedulers` |
+| `settings` | `default_queue`, `retries`, `retry_jitter`, `expires`, `timeout` (deprecated), `failed_ttl`, `dead_letter_ttl`, `worker_batch_size`, `owner_ttl`, `reaper_interval`, `timezone`, `fire_yaml_schedulers` |
 | `queues` | `<name>: {job_class, workers, throttle: {limit, period}}` |
 | `redis` | `host`, `port`, `password`, `pool_size`, `pool_timeout`, `url`, `tls_verify`, `ca_file` |
 | `middlewares` | list of `{type: throttle|retry|timeout}` |

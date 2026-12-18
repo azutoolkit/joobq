@@ -6,7 +6,7 @@ shards:
 
   joobq:
     git: https://github.com/azutoolkit/joobq.git
-    version: 0.5.6
+    version: 0.8.3
 
   pool:
     git: https://github.com/ysbaddaden/pool.git

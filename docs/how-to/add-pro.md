@@ -8,13 +8,13 @@ description: Add the Pro shard to an application that already uses JoobQ Core, a
 
 ## Prerequisites
 
-- An application on JoobQ Core 0.5.6.
+- An application on JoobQ Core 0.8.
 - Read access to the private `azutoolkit/joobq-pro` repository; keep the Git credentials in your credential manager or CI secrets, not in the dependency URL.
-- A Pro licence key for production (`JOOBQ_PRO_LICENSE`). Without one, Pro logs a warning and still works.
+- A Pro licence key (`JOOBQ_PRO_LICENSE` or `JOOBQ_PRO_LICENSE_FILE`), also in development: without one, Pro features refuse to start.
 
 ## Steps
 
-1. Replace the `joobq` dependency with `joobq_pro`, which requires `joobq >= 0.5.6, < 0.6.0`:
+1. Replace the `joobq` dependency with `joobq_pro`, which requires `joobq >= 0.8.0, < 0.9.0`:
 
    ```yaml
    dependencies:
@@ -37,7 +37,7 @@ description: Add the Pro shard to an application that already uses JoobQ Core, a
 
 ## Verify
 
-- `shards install` lists `joobq (0.5.6)` and `joobq_pro (0.2.4)`.
+- `shards install` lists `joobq (0.8.3)` and `joobq_pro (0.8.0)`.
 - At boot, with no licence key, the log shows `JoobQ Pro is running without a valid license.`; with a valid key it does not.
 - Run [Your first Pro workflow](../tutorials/first-pro-workflow.md): it prints `Processed order 42`.
 

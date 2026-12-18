@@ -45,7 +45,7 @@ What a process signal can and cannot do matters in deployment: a SIGKILL, a Redi
 
 Environment variables are read when the store is created; changing one later does not reconnect an existing pool.
 
-A job's queue, retry budget and expiry are fixed when it is constructed, and its default expiry is three days from construction, not from a delayed start. Renaming or retyping a property can break jobs already waiting in Redis. `config.timeout` is validated but does not interrupt handler code: put deadlines on your HTTP and database clients.
+A job's queue, retry budget and expiry are fixed when it is constructed, and its default expiry is three days from construction, not from a delayed start. Renaming or retyping a property can break jobs already waiting in Redis. `config.timeout` is deprecated: it is validated but does not interrupt handler code: put deadlines on your HTTP and database clients.
 
 When measuring, count completed jobs rather than admissions; larger batches lower command overhead but hold more work per worker, and more parallelism can exhaust database or HTTP pools.
 

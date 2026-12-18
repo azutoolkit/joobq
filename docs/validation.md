@@ -25,7 +25,7 @@ For authorized Pro developers:
 cd examples/docs/pro
 shards install --frozen
 cd ../../..
-python3 scripts/test_docs_examples.py --edition pro
+JOOBQ_PRO_LICENSE=<your key> python3 scripts/test_docs_examples.py --edition pro
 ```
 
 Requirements: Crystal 1.22.1, Shards, Python 3.10+, Redis server, and the native libraries needed to build Crystal applications. Dependency installation requires network access and, for Pro, authorized repository access. The runner starts disposable loopback Redis with AOF, `appendfsync always`, and `noeviction`; it ignores inherited Redis and JoobQ environment settings. It never flushes your application Redis.
@@ -49,7 +49,7 @@ This creates a temporary project, generates the JoobQ setup and a typed job, run
 | `core/invoice_job.cr` | Stored job fields, then the job runs |
 | `core/queue_order.cr` | One worker with a batch of one runs jobs oldest first (FIFO) |
 | `core/concurrency.cr` | Peak in-flight jobs equal workers times `worker_batch_size` |
-| `core/retry_backoff.cr` | Four attempts with growing gaps (Core v0.5.6: fixed delays, before jitter), then a dead letter; `NonRetryableError` dead-letters at once |
+| `core/retry_backoff.cr` | Four attempts with growing gaps (jitter off), then a dead letter; `NonRetryableError` dead-letters at once |
 | `core/recurring.cr` | `schedule(every:)` calls `perform` directly: no queue, no retry, no dead letter |
 | `core/throttle.cr` | A queue throttle spaces starts `period / limit` apart |
 | `core/management_api.cr` | Management API: 401 without a token, reader may read, reader and operator refused where a higher role is needed |
@@ -82,11 +82,11 @@ These checks do not establish a production throughput guarantee, complete chaos 
 
 ## Workflow DSL release checks
 
-The fixtures are pinned to **Core v0.5.6** and **Pro v0.2.4** (release commit `7e9a0a565f22f35d9fab455becc9dad065a94fa3`, which requires Core `>= 0.5.6, < 0.6.0`); `--pro-source` checks that commit. The records below describe the earlier v0.2.2 baseline. The [DSL guide](tutorials/parallel-workflow-dsl.md) and the workflow fixtures were first written against **Pro v0.2.2**, release commit `92879b94a3be2580e749f3a0acc829b9276040dc`. `examples/docs/pro/workflow_dsl.cr` is checked against the book and Pro's example (apart from the local source require). The private Pro documentation workflow pins this release, compiles all eight Pro fixture programs, and runs them against disposable Redis. The public Core job never needs private Pro access.
+The fixtures are pinned to **Core v0.8.3** and **Pro v0.8.0** (release commit `493e4aec5725ad46f61372be7e31c59ca440e047`, which requires Core `>= 0.8.0, < 0.9.0`); `--pro-source` checks that commit. The records below describe the earlier v0.2.2 baseline. The [DSL guide](tutorials/parallel-workflow-dsl.md) and the workflow fixtures were first written against **Pro v0.2.2**, release commit `92879b94a3be2580e749f3a0acc829b9276040dc`. `examples/docs/pro/workflow_dsl.cr` is checked against the book and Pro's example (apart from the local source require). The private Pro documentation workflow pins this release, compiles all eight Pro fixture programs, and runs them against disposable Redis. The public Core job never needs private Pro access.
 
 Validated locally on **October 30, 2026** with Crystal **1.22.1** and Redis **8.0.2**: all **eleven** fixture programs present at that revision passed (three Core, eight Pro), including approval/query, compensation, a separate producer/worker probe, coordination, observability, retry/DLQ/replay, and SIGTERM shutdown. Dependencies were installed from the frozen Core v0.5.1 and Pro v0.2.2 fixture graphs. The GitBook checker and its five regression tests passed. All 17 Mermaid diagrams rendered in Chromium with Mermaid 11.17.2. The Kubernetes manifest parsed successfully, with matching selectors, volume references, and shutdown budget checks; it was not applied to a cluster. The systemd unit and managed-cloud topology remain deployment recipes to validate in your own environment.
 
-Use `python3 scripts/test_docs_examples.py --edition pro` after installing the frozen Pro fixture graph to repeat the Pro checks, including the producer probe before worker shutdown.
+Use `python3 scripts/test_docs_examples.py --edition pro`, with `JOOBQ_PRO_LICENSE` set, after installing the frozen Pro fixture graph to repeat the Pro checks, including the producer probe before worker shutdown.
 
 The supporting DSL implementation was validated on October 30, 2026 with Crystal 1.22.1 and Redis 8.0.2: the workflow example, 22 focused DSL specs with four workers and `-Dpreview_mt`, seven compile-failure contracts, and 15 offline builder/registration specs. The final full Pro regression suite passed 442 tests, with no failures, errors, or pending tests. Offline tests used an unreachable Redis port and did not open a connection. The new workflow Mermaid diagram rendered in Chromium with Mermaid 11.17.2. These checks cover graph/hash parity, nested groups, lifecycle operations, typed registration conflicts, recovery, and build pinning. They do not certify deployment durability or performance.
 

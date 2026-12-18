@@ -27,7 +27,7 @@ flowchart LR
   SDK[Python, TypeScript, Go, ... workers] -->|HTTPS| UI
 ```
 
-Pro requires Core (`joobq >= 0.5.6, < 0.6.0` for Pro 0.2.4) and uses the same Redis. JoobQUI reads and writes the same Redis keys as your workers, and keeps accounts, tokens and the audit log in PostgreSQL.
+Pro requires Core (`joobq >= 0.8.0, < 0.9.0` for Pro 0.8.0) and uses the same Redis. JoobQUI reads and writes the same Redis keys as your workers, and keeps accounts, tokens and the audit log in PostgreSQL.
 
 ## Example
 
@@ -78,7 +78,7 @@ Processed order 42
 The full, row-by-row list is the [feature matrix](../reference/compatibility.md).
 
 {% hint style="warning" %}
-**Pro licensing is soft today.** Without a valid `JOOBQ_PRO_LICENSE`, Pro logs the warning above and every feature still works. The licence knows two paid tiers, Pro and Enterprise (plus Trial); workflows (`workflow_engine`) and `alerting` are Enterprise features, but no code path refuses them.
+**Pro features need a licence key.** Without a valid `JOOBQ_PRO_LICENSE` (or `JOOBQ_PRO_LICENSE_FILE`), a Pro feature refuses to start (`JoobQPro::MissingLicenseError`, JQ-601); a feature the key does not include raises `FeatureNotLicensedError`. A paid key keeps working, with a warning, for 7 days after it expires; a trial key stops at its expiry. The key is checked offline.
 {% endhint %}
 
 {% hint style="info" %}

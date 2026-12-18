@@ -52,7 +52,7 @@ Every Core CI row runs the whole spec suite, TLS and the Redis restart and outag
 
 **Not tested, so not claimed:** glibc (CI runs on Alpine, musl), ARM, macOS, Crystal nightly, Redis 7.0 to 7.2, Redis Cluster and Sentinel. `latest` is whatever Crystal release the image holds on the day of the run, and a failing `latest` leg does not stop a release: it is a report to read, so a newer Crystal than the floor is claimed only as far as the last green `latest` run.
 
-The example fixtures in `examples/docs/` pin `joobq = 0.5.6` and `joobq_pro = 0.2.4` in their `shard.yml`, with the resolved graphs in `shard.lock`.
+The example fixtures in `examples/docs/` pin `joobq = 0.8.3` (Core) and `joobq_pro` (Pro) in their `shard.yml`, with the resolved graphs in `shard.lock`.
 
 ## What a version number means
 

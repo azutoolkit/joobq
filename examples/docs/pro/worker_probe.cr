@@ -1,4 +1,4 @@
-require "joobq_pro"
+require "joobq/pro"
 
 # Run separately, after production_worker.cr is ready, against the same Redis.
 client = JoobQPro::Workflows::Client.new

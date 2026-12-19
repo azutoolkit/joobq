@@ -6,7 +6,7 @@ description: Run one activity through the Pro workflow engine and read its resul
 
 *Tutorial · Pro*
 
-You will define a one-step workflow, start a run for order 42, and print the run's result. You need Crystal 1.22 or newer, a Redis server on `localhost:6379`, and read access to the `azutoolkit/joobq-pro` repository.
+You will define a one-step workflow, start a run for order 42, and print the run's result. You need Crystal 1.22 or newer and a Redis server on `localhost:6379`.
 
 {% stepper %}
 {% step %}
@@ -23,9 +23,9 @@ name: order_workflow
 version: 0.1.0
 
 dependencies:
-  joobq_pro:
-    github: azutoolkit/joobq-pro
-    version: ~> 0.8
+  joobq:
+    github: azutoolkit/joobq
+    version: ~> 0.9
 ```
 {% endcode %}
 
@@ -33,11 +33,10 @@ dependencies:
 shards install
 ```
 
-You should see `joobq` installed with it:
+Pro is part of the `joobq` shard, so that is the only JoobQ entry. You should see:
 
 ```
 I: Resolving dependencies
-I: Fetching https://github.com/azutoolkit/joobq-pro.git
 I: Fetching https://github.com/azutoolkit/joobq.git
 I: Fetching https://github.com/stefanwille/crystal-redis.git
 I: Fetching https://github.com/kostya/cron_parser.git
@@ -45,8 +44,7 @@ I: Fetching https://github.com/ysbaddaden/pool.git
 I: Installing pool (0.2.4)
 I: Installing redis (2.9.1)
 I: Installing cron_parser (0.4.0)
-I: Installing joobq (0.8.3)
-I: Installing joobq_pro (0.8.0)
+I: Installing joobq (0.9.0)
 I: Writing shard.lock
 ```
 {% endstep %}
@@ -59,7 +57,7 @@ Create `src/workflow.cr`:
 {% code title="src/workflow.cr" %}
 <!-- example: pro/first_workflow.cr -->
 ```crystal
-require "joobq_pro"
+require "joobq/pro"
 include JoobQPro::Workflows::DSL
 
 struct OrderInput
@@ -92,17 +90,17 @@ end
 ```
 {% endcode %}
 
-`ProcessOrder` is the activity; the `workflow` block declares one step, `:process`, that runs it with the run's input.
+`require "joobq/pro"` loads Core and Pro. `ProcessOrder` is the activity; the `workflow` block declares one step, `:process`, that runs it with the run's input.
 {% endstep %}
 
 {% step %}
 ## Run it
 
 ```sh
-JOOBQ_PRO_LICENSE=<your key> crystal run src/workflow.cr
+crystal run src/workflow.cr
 ```
 
-Without a key the worker refuses to start (`MissingLicenseError`). With one you should see:
+You should see:
 
 ```
 Processed order 42

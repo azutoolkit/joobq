@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+## 0.9.0
+
+JoobQ Pro is part of this shard, under the same MIT licence, and needs no licence key. Nothing changes for an
+application that only uses Core: `require "joobq"` loads what it loaded before.
+
+### Added
+
+- **JoobQ Pro ships in the `joobq` shard.** Durable workflows (the DSL, signals, queries, updates, timers, child
+  workflows, schedules, build ids, namespaces, archive), durable batches, unique jobs, rate limits across processes,
+  execution timeouts, metrics, percentiles and alert rules, until now the separate `joobq_pro` shard in a private
+  repository, are in `src/pro/` and load with `require "joobq/pro"` (which loads Core too). The `JoobQPro` module
+  names, the Redis keys under `joobq_pro:` and the diagnostic codes JQ-701..760 are unchanged, so no data is
+  migrated and runs in flight continue. `JoobQPro::VERSION` is now the version of this shard. Pro's changes up to its
+  last separate release, 0.8.0, are in [design/pro/CHANGELOG.md](design/pro/CHANGELOG.md).
+- CI runs Pro's specs with Core's on every Redis leg, and the Pro documentation examples
+  (`scripts/test_docs_examples.py --edition pro`), which run against the checkout's own source.
+
+### Changed (breaking, for applications on the `joobq_pro` shard only)
+
+- **No licence key.** `JoobQPro.init`, `validate_license`, `licensed?`, `license`, `tier`, `feature?`, `with_feature`,
+  `JoobQPro::Licensing`, `License`, `LicenseTier`, `LicenseError` and its subclasses are removed, and
+  `JOOBQ_PRO_LICENSE` / `JOOBQ_PRO_LICENSE_FILE` are no longer read. Every feature is available. The licence
+  diagnostic codes JQ-601..605 are retired and will not be reused.
+- **To move over:** remove `joobq_pro` from `shard.yml` and depend on `joobq ~> 0.9`; replace `require "joobq_pro"`
+  with `require "joobq/pro"`; delete the calls and rescues named above; remove the licence variables and the Git
+  credentials for the private repository from your build. See
+  [Add Pro](docs/how-to/add-pro.md#move-from-the-joobq_pro-shard). The `openssl_ext` shard is no longer a dependency.
+
 ## 0.8.3
 
 A patch release with one change at load: `require "joobq"` no longer replaces an application's `Log` setup unless `LOG_LEVEL` is set.

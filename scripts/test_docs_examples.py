@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Run released documentation examples against disposable loopback Redis.
+"""Run the documentation examples against disposable loopback Redis.
 
-Install each examples/docs/<edition>/shard.yml with `shards install --frozen`
-first, or pass an existing fixture's lib directory with --dependencies.
-No application Redis endpoint or credentials are inherited.
+Core examples run against the released graph: install examples/docs/core/shard.yml
+with `shards install --frozen` first, or pass an existing lib directory with
+--dependencies. Pro examples run against this checkout: `require "joobq/pro"` is
+src/pro.cr, and the other shards come from the repository's own lib/ (`shards install`
+at the root). No application Redis endpoint or credentials are inherited.
 """
 import argparse
 import contextlib
@@ -140,37 +142,27 @@ def run_example(name, expected, signal_after_output, workspace, env):
     print(f"PASS {name}: {time.monotonic() - started:.2f}s", flush=True)
 
 
-# Pro 0.8 refuses its features without a key: the Pro examples run with the caller's.
-PRO_LICENSE_VARIABLES = ("JOOBQ_PRO_LICENSE", "JOOBQ_PRO_LICENSE_FILE")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--edition", choices=CASES, required=True)
     parser.add_argument("--dependencies", type=Path, help="Already installed lib directory")
-    parser.add_argument("--pro-source", type=Path, help="Authorized checkout of the documented Pro release")
     args = parser.parse_args()
     fixture = ROOT / "examples" / "docs" / args.edition
-    dependencies = (args.dependencies or fixture / "lib").resolve()
+    pro = args.edition == "pro"
+    dependencies = (args.dependencies or (ROOT / "lib" if pro else fixture / "lib")).resolve()
     if not dependencies.is_dir():
-        parser.error(f"Install the frozen fixture dependencies first: {dependencies}")
-    if args.pro_source:
-        if args.edition != "pro":
-            parser.error("--pro-source requires --edition pro")
-        commit = subprocess.check_output(["git", "-C", str(args.pro_source), "rev-parse", "HEAD"], text=True).strip()
-        if commit != "493e4aec5725ad46f61372be7e31c59ca440e047":
-            parser.error("--pro-source must be the documented v0.8.0 release")
+        parser.error(f"Install the dependencies first ({'shards install' if pro else 'shards install --frozen in the fixture'}): {dependencies}")
     env = {key: value for key, value in os.environ.items()
-           if (not key.startswith(("REDIS_", "JOOBQ_")) or key in PRO_LICENSE_VARIABLES)
-           and key not in ("RACK_ENV", "CRYSTAL_ENV")}
+           if not key.startswith(("REDIS_", "JOOBQ_")) and key not in ("RACK_ENV", "CRYSTAL_ENV")}
     with tempfile.TemporaryDirectory(prefix="joobq-docs-") as temporary:
         workspace = Path(temporary)
         lib = workspace / "lib"
         lib.mkdir()
         for dependency in dependencies.iterdir():
-            (lib / dependency.name).symlink_to(dependency.resolve())
-        if args.pro_source:
-            (lib / "joobq_pro").symlink_to(args.pro_source.resolve())
+            if not (pro and dependency.name == "joobq"):
+                (lib / dependency.name).symlink_to(dependency.resolve())
+        if pro:  # this checkout is the shard: lib/joobq/src/pro.cr answers `require "joobq/pro"`
+            (lib / "joobq").symlink_to(ROOT)
         names = [name for name, _, _ in CASES[args.edition]]
         names += [PROBES[name][0] for name in names if name in PROBES]
         for name in names:

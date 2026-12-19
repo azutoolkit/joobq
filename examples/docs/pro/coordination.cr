@@ -1,4 +1,4 @@
-require "joobq_pro"
+require "joobq/pro"
 
 JoobQ.configure { |config| config.rest_api_enabled = false }
 store = JoobQ::RedisStore.instance

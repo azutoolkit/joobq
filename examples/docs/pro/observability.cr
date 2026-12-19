@@ -1,4 +1,4 @@
-require "joobq_pro"
+require "joobq/pro"
 
 struct ObservedOrderJob
   include JoobQ::Job

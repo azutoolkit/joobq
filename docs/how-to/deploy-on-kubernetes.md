@@ -9,7 +9,7 @@ description: Deploy a tested worker image with private Redis access and enough t
 ## Prerequisites
 
 - An image of the [Pro worker entry point](deploy-workers.md), built with `-Dpreview_mt`, pushed with an immutable digest, able to run as UID 10001, with its shared libraries and CA trust inside (the manifest mounts the root filesystem read-only).
-- An `orders` namespace, an `orders-worker` Secret with `REDIS_URL` (and `JOOBQ_PRO_LICENSE` if used), and a `redis-ca` ConfigMap with your provider's `ca.pem`. For a publicly trusted certificate, leave out the CA volume and `REDIS_CA_FILE`.
+- An `orders` namespace, an `orders-worker` Secret with `REDIS_URL`, and a `redis-ca` ConfigMap with your provider's `ca.pem`. For a publicly trusted certificate, leave out the CA volume and `REDIS_CA_FILE`.
 - Network policy that lets the worker reach Redis and its own dependencies.
 
 ## Steps

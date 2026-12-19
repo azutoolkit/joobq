@@ -4,7 +4,7 @@
 
 JoobQ is an enterprise-grade, high-performance asynchronous job queue system for the Crystal programming language. It uses Redis-backed persistence and Crystal's fiber-based concurrency.
 
-- **Version:** 0.8.3
+- **Version:** 0.9.0
 - **License:** MIT
 - **Crystal:** 1.22.0+ (CI tests 1.22.0, 1.22.1 and `latest`; `latest` is reported, not gating)
 - **Dependencies:** redis, cron_parser
@@ -28,6 +28,14 @@ JoobQ is an enterprise-grade, high-performance asynchronous job queue system for
 - **Throttle** (`src/joobq/middlewares/throttle.cr`) - Rate limiting per queue
 - **Retry** (`src/joobq/middlewares/retry.cr`) - Exponential backoff retry logic
 - **Timeout** (`src/joobq/middlewares/timeout.cr`) - Job expiration handling
+
+### JoobQ Pro (`src/pro/`, opt-in)
+
+`require "joobq/pro"` (`src/pro.cr`) loads Core and Pro; `require "joobq"` does not load Pro (`src/joobq.cr` globs
+`src/joobq/**` only, so nothing of Pro may live there). Module `JoobQPro`: `workflows/` (durable workflow engine, DSL,
+Lua scripts), `durable/` and `batches/`, `unique_jobs/`, `rate_limiting/`, `timeout/`, `metrics/`, `log/`,
+`error_codes.cr` (JQ-7xx). Redis keys stay under `joobq_pro:`. MIT, no licence key. Specs are in `spec/pro/` with
+their own `spec_helper.cr`; `crystal spec spec/pro` runs them alone.
 
 ### Supporting Components
 
@@ -178,4 +186,4 @@ Every key is under `joobq:v1:` (`JoobQ::Keys`, `src/joobq/keys.cr`): ask `Keys` 
 | `joobq:v1:worker:{id}` / `joobq:v1:workers` | Worker heartbeat (TTL'd JSON) / index (zset) |
 | `joobq:v1:schedule:{entry}[:{tick}]` | Claims of YAML `schedulers:` ticks |
 | `joobq:v1:events` / `joobq:v1:events:live` | Lifecycle event stream / pub-sub channel |
-| `joobq:v1:delivery-bridge:{queue}` | Set while joobq-pro's leased delivery owns the queue |
+| `joobq:v1:delivery-bridge:{queue}` | Set while JoobQ Pro's leased delivery (`src/pro/`) owns the queue |

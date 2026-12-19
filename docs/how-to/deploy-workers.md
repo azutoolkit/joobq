@@ -8,7 +8,7 @@ description: Run a separate worker service with explicit startup and shutdown ow
 
 ## Prerequisites
 
-- The worker's code in a project with a committed `shard.lock`; for Pro, read access to the Pro repository at build time.
+- The worker's code in a project with a committed `shard.lock`.
 
 ## Steps
 
@@ -17,7 +17,7 @@ description: Run a separate worker service with explicit startup and shutdown ow
 {% code title="src/worker.cr" %}
 <!-- example: pro/production_worker.cr -->
 ```crystal
-require "joobq_pro"
+require "joobq/pro"
 include JoobQPro::Workflows::DSL
 
 class ProcessOrder
@@ -101,7 +101,7 @@ With the worker running, run this producer from another terminal with the same R
 {% code title="src/worker_probe.cr" %}
 <!-- example: pro/worker_probe.cr -->
 ```crystal
-require "joobq_pro"
+require "joobq/pro"
 
 # Run separately, after production_worker.cr is ready, against the same Redis.
 client = JoobQPro::Workflows::Client.new

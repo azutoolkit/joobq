@@ -1,4 +1,4 @@
-require "joobq_pro"
+require "joobq/pro"
 include JoobQPro::Workflows::DSL
 
 struct OrderInput

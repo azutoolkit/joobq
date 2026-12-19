@@ -1,4 +1,8 @@
-# Changelog
+# JoobQ Pro changelog, up to 0.8.0
+
+This is the changelog of the separate `joobq_pro` shard up to its last release, 0.8.0. From JoobQ 0.9.0 Pro is
+part of the `joobq` shard (`require "joobq/pro"`) and its changes are in the [main changelog](../../CHANGELOG.md).
+Entries about licence keys describe code that was not carried over: Pro needs no key.
 
 All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres

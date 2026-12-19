@@ -101,13 +101,13 @@ module JoobQ
       "#{PREFIX}:worker:#{id}"
     end
 
-    # Set while a queue is bound to leased delivery (written by joobq-pro's delivery bridge).
+    # Set while a queue is bound to leased delivery (written by JoobQ Pro's delivery bridge, `src/pro/workflows/delivery_bridge.cr`).
     def self.delivery_bridge(queue : String) : String
       "#{PREFIX}:delivery-bridge:#{queue}"
     end
 
-    # The 0.6 name of that marker, which an unchanged joobq-pro still writes. `Queue#start` reads it too, so the guard
-    # against a legacy worker on a leased queue stays on; remove it at 1.0, once joobq-pro uses `delivery_bridge`.
+    # The 0.6 name of that marker, which older releases of the separate joobq_pro shard wrote. `Queue#start` reads it
+    # too, so the guard against a legacy worker on a leased queue stays on while such a process may run; remove it at 1.0.
     def self.legacy_delivery_bridge(queue : String) : String
       "joobq:delivery-bridge:#{queue}"
     end

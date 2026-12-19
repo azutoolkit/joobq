@@ -6,8 +6,8 @@ require "file_utils"
 #
 #     crystal run scripts/check_docs_types.cr -- README.md $(find docs -name '*.md')
 #
-# Left out: JoobQ Pro blocks (`<!-- illustrative: Pro: ... -->`, or ones naming the shard: it is not
-# in this repository) and blocks with `<!-- skip: reason -->` on the line before the fence.
+# Left out: JoobQ Pro blocks (`<!-- illustrative: Pro: ... -->`, or ones naming `JoobQPro`: the prelude
+# loads Core only) and blocks with `<!-- skip: reason -->` on the line before the fence.
 module DocsTypes
   record Snippet, file : String, line : Int32, source : String
 

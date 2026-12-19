@@ -32,7 +32,7 @@ A batch records its members before it is sealed, and reconciliation follows each
 
 <!-- example: pro/coordination.cr -->
 ```crystal
-require "joobq_pro"
+require "joobq/pro"
 
 JoobQ.configure { |config| config.rest_api_enabled = false }
 store = JoobQ::RedisStore.instance

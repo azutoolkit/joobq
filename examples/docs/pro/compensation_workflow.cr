@@ -1,4 +1,4 @@
-require "joobq_pro"
+require "joobq/pro"
 include JoobQPro::Workflows::DSL
 
 # A visible test effect, not a durable inventory database.

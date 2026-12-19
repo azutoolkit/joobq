@@ -91,7 +91,7 @@ module JoobQ
 
       after_each { redis.del(markers) }
 
-      # joobq-pro 0.x still writes the 0.6 name of the marker: the guard reads both until Pro moves.
+      # Older releases of the separate joobq_pro shard wrote the 0.6 name of the marker: the guard reads both.
       markers.each do |marker|
         it "refuses to start a queue marked at #{marker}" do
           redis.set(marker, "1")

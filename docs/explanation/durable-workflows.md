@@ -46,7 +46,7 @@ Workflow workers announce their build every 3 seconds, and a build whose workers
 
 <!-- example: pro/compensation_workflow.cr -->
 ```crystal
-require "joobq_pro"
+require "joobq/pro"
 include JoobQPro::Workflows::DSL
 
 # A visible test effect, not a durable inventory database.

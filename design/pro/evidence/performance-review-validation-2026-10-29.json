@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-29",
+  "compiler": "1.22.1",
+  "redis": "8.0.2",
+  "configured_workers": 6,
+  "modern": {
+    "core": {
+      "examples": 573,
+      "failures": 0,
+      "errors": 0,
+      "pending": 0
+    },
+    "pro": {
+      "examples": 420,
+      "failures": 0,
+      "errors": 0,
+      "pending": 0
+    }
+  },
+  "legacy_preview_mt": {
+    "core_initial": {
+      "examples": 573,
+      "failures": 1,
+      "errors": 0,
+      "pending": 0,
+      "finding": "Execution-order test incorrectly assumed serialized execution with a concurrent batch; corrected to capacity one."
+    },
+    "core_corrected_order_target": {
+      "examples": 1,
+      "failures": 0,
+      "errors": 0,
+      "pending": 0
+    },
+    "pro_initial_concurrent_stress": {
+      "examples": 420,
+      "failures": 0,
+      "errors": 3,
+      "pending": 0,
+      "finding": "RedisOutcomeUnknown / ConnectionLostError. Root cause not established."
+    },
+    "pro_isolated_rerun": {
+      "examples": 420,
+      "failures": 0,
+      "errors": 0,
+      "pending": 0
+    },
+    "pro_isolated_new_regressions": {
+      "examples": 6,
+      "failures": 0,
+      "errors": 0,
+      "pending": 0
+    }
+  },
+  "transaction_regression": {
+    "before": {
+      "examples": 2,
+      "failures": 1,
+      "errors": 1
+    },
+    "after": {
+      "examples": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    "observed_before": [
+      "PING returned OK after aborted MULTI",
+      "Unread EXEC integer caused next PING TypeCastError"
+    ]
+  },
+  "redis_sigkill_aof": {
+    "queued": 990,
+    "claimed": 10,
+    "canonical_records": 100,
+    "expired_leases_recovered": 20,
+    "passed": true
+  },
+  "process_faults": {
+    "batch_size": 8,
+    "process_faults": [
+      {
+        "fault": "SIGKILL",
+        "accepted": 20,
+        "completed": 20,
+        "distinct_effects": 20,
+        "attempts": 28,
+        "shutdown_seconds": 0.0019174160006514285
+      },
+      {
+        "fault": "SIGTERM",
+        "accepted": 8,
+        "completed": 8,
+        "distinct_effects": 8,
+        "attempts": 16,
+        "shutdown_seconds": 0.11377675800031284
+      }
+    ]
+  },
+  "format_check": true,
+  "diff_check": true,
+  "hosted_ci_covers_worktree": false,
+  "committed": false
+}

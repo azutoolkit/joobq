@@ -1,4 +1,4 @@
-require "joobq_pro"
+require "joobq/pro"
 
 STARTED = Time.instant
 

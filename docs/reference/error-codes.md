@@ -16,7 +16,7 @@ Ranges: JQ-1xx configuration, JQ-2xx Redis and storage, JQ-3xx jobs and queues, 
 management API (no codes yet).
 
 Other JoobQ products use the same scheme and the same `https://joobq.io/errors/JQ-xxx` pages, so a code means one thing
-everywhere: JQ-6xx and JQ-7xx are JoobQ Pro (workflows, batches, rate limits), JQ-8xx and JQ-8000 and up are the JoobQUI
+everywhere: JQ-7xx are JoobQ Pro (workflows, batches, rate limits; JQ-6xx were its licence-key errors, retired in 0.9.0 and never reused), JQ-8xx and JQ-8000 and up are the JoobQUI
 console and API, and JQ-9xx are the nine SDKs. This page lists only the JQ-1xx to JQ-5xx codes that JoobQ itself raises;
 the full registry is `errors/codes.json` in the joobqui repository.
 

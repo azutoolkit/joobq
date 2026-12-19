@@ -109,7 +109,7 @@ module JoobQ
 
     private def warn_timeout_not_enforced : Nil
       return unless @@timeout_warned.compare_and_set(0, 1)[1]
-      Log.warn &.emit("config.timeout is deprecated in JoobQ Core: Core does not enforce it and never stops a running job; joobq-pro's Job#with_timeout still reads it as its default limit. See docs/reference/configuration.md")
+      Log.warn &.emit("config.timeout is deprecated in JoobQ Core: Core does not enforce it and never stops a running job; JoobQ Pro's Job#with_timeout still reads it as its default limit. See docs/reference/configuration.md")
     end
 
     # The default limit JoobQ Pro's `Job#with_timeout` reads. Core never enforces it.

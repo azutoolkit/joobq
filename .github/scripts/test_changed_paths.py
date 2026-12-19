@@ -21,9 +21,14 @@ class ChangedPaths(unittest.TestCase):
     def test_example_programs_run_the_book_and_the_examples(self):
         self.assertEqual(["book", "examples"], groups("examples/docs/core/first_job.cr"))
 
-    def test_source_runs_the_specs_and_the_docs_type_check(self):
-        self.assertEqual(["book", "code"], groups("src/joobq/worker.cr"))
-        self.assertEqual(["book", "code"], groups("shard.yml"))
+    def test_source_runs_the_specs_the_docs_type_check_and_the_pro_examples(self):
+        self.assertEqual(["book", "code", "examples"], groups("src/joobq/worker.cr"))
+        self.assertEqual(["book", "code", "examples"], groups("src/pro/workflows/worker.cr"))
+        self.assertEqual(["book", "code", "examples"], groups("src/pro.cr"))
+        self.assertEqual(["book", "code", "examples"], groups("shard.yml"))
+        self.assertEqual(["code"], groups("spec/pro/workflows/engine_spec.cr"))
+        self.assertEqual(["code"], groups("scripts/test_workflow_dsl_compilation.py"))
+        self.assertEqual(["code"], groups("scripts/check_core_only.cr"))
 
     def test_files_nothing_reads_run_nothing(self):
         self.assertEqual([], groups("CHANGELOG.md", "design/audit.md", "benchmarks/legacy.cr", ".claude/agents/x.md", ".github/ISSUE_TEMPLATE/bug_report.md"))
@@ -37,7 +42,7 @@ class ChangedPaths(unittest.TestCase):
         self.assertEqual(["code"], groups(".github/scripts/test_ci_matrix.py"))
 
     def test_mixed_push_runs_each_group_once(self):
-        self.assertEqual(["book", "code"], groups("src/joobq.cr", "docs/README.md"))
+        self.assertEqual(["book", "code", "examples"], groups("src/joobq.cr", "docs/README.md"))
 
 
 class ChangedSinceLastSuccess(unittest.TestCase):
@@ -70,7 +75,7 @@ class ChangedSinceLastSuccess(unittest.TestCase):
             paths = changed_paths.changed("HEAD")
         self.assertIn("src/worker.cr", paths)  # the deleted side of a rename is a code change
         self.assertIn("src/é.cr", paths)  # not C-quoted
-        self.assertEqual(["book", "code"], groups(*paths))
+        self.assertEqual(["book", "code", "examples"], groups(*paths))
 
     def test_last_tested_asks_for_the_newest_successful_push_run(self):
         done = subprocess.CompletedProcess([], 0, stdout="abc123\n")

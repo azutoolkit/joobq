@@ -17,7 +17,7 @@ description: Pause a workflow for an external decision without holding an activi
 {% code title="src/review_order.cr" %}
 <!-- example: pro/approval_workflow.cr -->
 ```crystal
-require "joobq_pro"
+require "joobq/pro"
 include JoobQPro::Workflows::DSL
 
 struct ReviewInput

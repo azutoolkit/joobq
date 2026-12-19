@@ -8,7 +8,7 @@ description: Generate jobs and inspect the same application configuration from t
 
 ## Prerequisites
 
-- An Azu application with Azu CLI 0.1.62, and `joobq` (or `joobq_pro`) in its `shard.yml` with `shards install` run; the generator writes files but installs nothing.
+- An Azu application with Azu CLI 0.1.62, and `joobq` in its `shard.yml` with `shards install` run; the generator writes files but installs nothing.
 
 ## Steps
 

@@ -17,7 +17,7 @@ description: Recover from a later failure with explicit compensating operations.
 {% code title="src/compensated_checkout.cr" %}
 <!-- example: pro/compensation_workflow.cr -->
 ```crystal
-require "joobq_pro"
+require "joobq/pro"
 include JoobQPro::Workflows::DSL
 
 # A visible test effect, not a durable inventory database.

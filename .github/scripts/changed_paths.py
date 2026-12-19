@@ -18,12 +18,13 @@ IMAGE = [".github/ci-image/*"]
 GROUPS = {
     # specs on the Redis and Crystal matrix, format check, Redis smoke and the release that follows them
     "code": ["src/*", "spec/*", "config/*", "shard.yml", "shard.lock", ".tool-versions", "scripts/run_integration.py",
-             "scripts/redis_restart_smoke.py", "scripts/redis_outage_smoke.py", "scripts/crash_recovery_smoke.py", "scripts/leased_process_probe.py", ".github/scripts/*", WORKFLOW] + REDIS + SPECS + IMAGE,
+             "scripts/redis_restart_smoke.py", "scripts/redis_outage_smoke.py", "scripts/crash_recovery_smoke.py", "scripts/leased_process_probe.py",
+             "scripts/test_workflow_dsl_compilation.py", "scripts/check_core_only.cr", ".github/scripts/*", WORKFLOW] + REDIS + SPECS + IMAGE,
     # docs/ navigation, links, markup, Git Sync files, that the docs quote the examples verbatim, and that the README
     # and illustrative blocks type-check against src/ (so a change to src/ runs it too)
     "book": ["src/*", "shard.yml", "docs/*", "examples/docs/*", "scripts/check_docs.py", "scripts/test_check_docs.py", "scripts/check_versions.cr", "scripts/check_docs_types.cr", "README.md", ".gitbook.yaml", "gitbook-docs.yaml", WORKFLOW],
-    # the documentation programs, run against the released Core graph
-    "examples": ["examples/docs/*", "scripts/test_docs_examples.py", WORKFLOW] + REDIS + IMAGE,
+    # the documentation programs: Core's against the released Core graph, Pro's against this checkout (so src/ runs them)
+    "examples": ["src/*", "shard.yml", "shard.lock", "examples/docs/*", "scripts/test_docs_examples.py", WORKFLOW] + REDIS + IMAGE,
     "image": IMAGE,
 }
 

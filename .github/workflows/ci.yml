@@ -1,6 +1,6 @@
 name: CI
 
-# One workflow, started by a push to master (a merge) or by hand. The `changes` job reads the files the push changed
+# One workflow, started by a push to master (a merge), by hand, or nightly. The `changes` job reads the files the push changed
 # since the last successful run (.github/scripts/changed_paths.py) and only the jobs that read those files run:
 #
 #   code     src/, spec/, config/, shard files, the integration scripts  ->  specs (5 Redis legs) and the Crystal floor and
@@ -11,9 +11,14 @@ name: CI
 #
 # A push that touches none of them (README, CHANGELOG, design notes, ...) runs `changes` and stops. GitBook itself syncs
 # from master through its GitHub app; this workflow only checks that the files it reads are sound.
+#
+# The nightly run checks everything, like a manual run, so a new Crystal `latest` or a moved dependency shows up even when
+# nobody pushes. It never releases (only a push does) and never rebuilds the CI image.
 on:
   push:
     branches: [master]
+  schedule:
+    - cron: "37 6 * * *" # nightly, 06:37 UTC
   workflow_dispatch:
     inputs:
       rebuild_image:

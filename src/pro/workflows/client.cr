@@ -52,7 +52,6 @@ module JoobQPro::Workflows
     # With an `archive`, runs are exported to it before `retire`, `retire_chain` and `prune` delete them, and
     # `archived` / `replay` can read them back (see `Archive`).
     def initialize(@store : Store = Store.new, definitions : DefinitionCache? = nil, @archive : Archive? = nil)
-      JoobQPro::Licensing.permit!("workflows")
       @definitions = definitions || DefinitionCache.new(@store)
       @retention_lock = Sync::Mutex.new
       @warned_unarchived = false
@@ -78,8 +77,6 @@ module JoobQPro::Workflows
     # Like `start`, and says whether this call created the run (false: it existed already, a no-op).
     def try_start(name : String, input = nil, id : String = UUID.random.to_s, search_attributes = nil,
                   schedule : JSON::Any? = nil, now : Int64 = Time.utc.to_unix_ms, build : String? = nil) : {String, Bool}
-      # Starting a run is new work: refused once the license has lapsed (the constructor only needs `permit!`).
-      JoobQPro::Licensing.require!("workflows")
       raise ArgumentError.new("invalid workflow id #{id.inspect}") unless Definition.valid_id?(id)
 
       definition = @definitions.latest(name) || raise KeyError.new("workflow #{name} is not registered")

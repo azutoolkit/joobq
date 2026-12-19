@@ -63,7 +63,6 @@ module JoobQPro
       @last_evaluation : Time
 
       def initialize
-        Licensing.require!("alerting")
         @rules = {} of String => AlertRule
         @active_alerts = {} of String => Alert
         @pending_alerts = {} of String => PendingAlert

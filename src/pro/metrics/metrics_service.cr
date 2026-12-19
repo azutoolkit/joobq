@@ -189,7 +189,6 @@ module JoobQPro
     # Initialize the manager with Redis and queue details
     def initialize(@instance_id : String = System.hostname,
                    @redis : Redis::PooledClient = JoobQ::RedisStore.instance.redis)
-      Licensing.require!("metrics")
       @queues = JoobQ.queues
       @process_id = Process.pid
       @overtime_series = OvertimeSeries.instance

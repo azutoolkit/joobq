@@ -54,7 +54,6 @@ module JoobQPro::Workflows
                    @delivery : JoobQ::Delivery::Runtime? = nil,
                    legacy_quiescent : Bool = false,
                    @activity_timeout : Time::Span = 30.seconds)
-      JoobQPro::Licensing.permit!("workflows")
       unless @transport.redis.same?(@store.redis)
         raise ArgumentError.new("Workflow history and activity transport must share one Redis client; pass transport: explicitly")
       end
@@ -101,7 +100,6 @@ module JoobQPro::Workflows
     # processing list of the activity queue back (`reprocess_busy_jobs!`), including a job the old queue
     # still executes. Activities must be safe to run twice.
     def start : self
-      JoobQPro::Licensing.permit!("workflows")
       @lifecycle.synchronize do
         return self if @started.get
 

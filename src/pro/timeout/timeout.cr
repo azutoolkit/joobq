@@ -51,7 +51,6 @@ module JoobQ
     # JoobQ::Timeout.run(5.seconds) { slow_call }
     # ```
     def self.run(timeout : Time::Span, &block : ->) : Bool
-      JoobQPro::Licensing.permit!("timeouts")
       result = Channel(Exception?).new(1)
 
       spawn do

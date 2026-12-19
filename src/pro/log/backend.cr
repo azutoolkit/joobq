@@ -7,7 +7,6 @@ module JoobQPro
   module Log
     class Backend < ::Log::Backend
       def initialize(server_url : String)
-        Licensing.require!("log_export")
         @dispatcher = WebSocketDispatcher.new(server_url)
       end
 

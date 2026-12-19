@@ -35,7 +35,7 @@ CASES = {
 def main():
     for name, (declaration, expected) in CASES.items():
         with tempfile.NamedTemporaryFile(mode="w", suffix=".cr", prefix=".dsl_compile_", dir=ROOT) as source:
-            source.write('require "./src/joobq_pro"\n' + declaration + '\nJoobQPro::Workflows::ActivityBinding.build(BrokenActivity)\n')
+            source.write('require "./src/pro"\n' + declaration + '\nJoobQPro::Workflows::ActivityBinding.build(BrokenActivity)\n')
             source.flush()
             result = subprocess.run(["crystal", "build", source.name, "--no-codegen", "--error-trace"],
                                     cwd=ROOT, capture_output=True, text=True, timeout=90)

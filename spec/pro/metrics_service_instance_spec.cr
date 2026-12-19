@@ -71,13 +71,13 @@ describe "JoobQPro::OvertimeSeries.instance" do
   end
 
   it "guards its creation with a lock, like the other singletons" do
-    source = File.read(File.join(__DIR__, "../src/metrics/metrics_service.cr"))
+    source = File.read(File.join(__DIR__, "../../src/pro/metrics/metrics_service.cr"))
     source.matches?(/@@instance_lock\s*=\s*Sync::Mutex\.new/).should be_true
     source.matches?(/@@instance_lock\.synchronize\s*\{\s*@@instance \|\|= new\s*\}/).should be_true
   end
 
   it "leaves no unguarded `@@instance ||=` in src/" do
-    unguarded = Dir.glob(File.join(__DIR__, "../src/**/*.cr")).flat_map do |path|
+    unguarded = Dir.glob(File.join(__DIR__, "../../src/pro/**/*.cr")).flat_map do |path|
       File.read_lines(path).each_with_index.compact_map do |line, index|
         "#{path}:#{index + 1}: #{line.strip}" if line.matches?(/@@\w+\s*\|\|=/) && !line.includes?("synchronize")
       end.to_a

@@ -32,7 +32,6 @@ module JoobQPro::Durable
     @scan_lock = Sync::Mutex.new
 
     def initialize(@runtime)
-      JoobQPro::Licensing.permit!("unique_jobs")
       @journal = JoobQ::Delivery::Journal(UniqueDocument).new(runtime.store.redis, runtime.namespace, "unique")
       runtime.maintain { reconcile; nil }
     end

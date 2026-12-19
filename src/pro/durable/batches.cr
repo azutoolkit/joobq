@@ -49,7 +49,6 @@ module JoobQPro::Durable
     @scan_lock = Sync::Mutex.new
 
     def initialize(@runtime)
-      JoobQPro::Licensing.permit!("batches")
       @journal = JoobQ::Delivery::Journal(BatchDocument).new(runtime.store.redis, runtime.namespace, "batches")
       service = self
       runtime.register("joobq_pro_callbacks") do |payload, context|
@@ -69,7 +68,6 @@ module JoobQPro::Durable
     end
 
     def create(id : String = UUID.random.to_s, description : String = "", callbacks = {} of String => Dispatch) : BatchDocument
-      JoobQPro::Licensing.require!("batches") # a new batch is new work: refused on a lapsed license
       raise ArgumentError.new("batch ID must be 1..128 bytes") unless 1 <= id.bytesize <= 128
       callbacks.each do |kind, dispatch|
         raise ArgumentError.new("callback must be on_complete, on_success or on_failure") unless {"on_complete", "on_success", "on_failure"}.includes?(kind)
@@ -96,7 +94,6 @@ module JoobQPro::Durable
     end
 
     def add(id : String, queue : String, request_id : String, payload : String) : Nil
-      JoobQPro::Licensing.require!("batches") # so is a new member
       runtime.ledger(queue)
       raise ArgumentError.new("member ID must be 1..512 bytes") unless 1 <= request_id.bytesize <= 512
       raise ArgumentError.new("empty member payload") if payload.empty?

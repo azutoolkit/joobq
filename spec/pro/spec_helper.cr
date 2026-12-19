@@ -1,10 +1,6 @@
 require "spec"
 ENV["JOOBQ_ENV"] ||= "test"
-require "../src/joobq_pro"
-require "./support/test_license"
-
-# Every Pro entry point needs a license: trust the specs' own key pair and run on a paid key signed by it.
-TestLicense.install
+require "../../src/pro"
 
 # Polls until the block is truthy or the timeout lapses.
 def eventually(timeout : Time::Span = 5.seconds, &) : Bool

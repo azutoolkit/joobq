@@ -11,7 +11,6 @@ module JoobQPro::Workflows
     SAFETY_PAGE       = 500
 
     def initialize(@store : Store, @definitions : DefinitionCache)
-      JoobQPro::Licensing.permit!("workflows")
       @ticks = 0
     end
 

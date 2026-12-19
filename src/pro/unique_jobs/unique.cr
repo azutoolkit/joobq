@@ -189,7 +189,6 @@ module JoobQPro
 
     # Acquire a lock with expiration
     def self.acquire(key : String, duration : Time::Span, job_key : String) : Bool
-      Licensing.permit!("unique_jobs")
       raise ArgumentError.new("unique duration must be positive") unless duration >= 1.millisecond
       result = redis.set(key, job_key, px: duration.total_milliseconds.to_i64, nx: true)
       !result.nil?
@@ -244,10 +243,6 @@ module JoobQPro
   # Middleware for enforcing unique jobs
   class UniqueJobMiddleware
     include JoobQ::Middleware
-
-    def initialize
-      Licensing.permit!("unique_jobs")
-    end
 
     def matches?(job : JoobQ::Job, queue : JoobQ::BaseQueue) : Bool
       job.responds_to?(:unique_key)

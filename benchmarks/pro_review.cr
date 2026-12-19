@@ -1,4 +1,4 @@
-require "../src/joobq_pro"
+require "../src/pro"
 
 {% unless flag?(:preview_mt) && !flag?(:execution_context) %}
   Fiber::ExecutionContext.default.resize(ENV.fetch("CRYSTAL_WORKERS", "4").to_i)

@@ -1,5 +1,4 @@
 require "./spec_helper"
-require "./license/license_support"
 
 private alias Prom = JoobQPro::Prometheus
 
@@ -62,12 +61,5 @@ describe JoobQPro::Prometheus do
       GC.stats.total_bytes - start
     end
     allocated.should be < 1024
-  end
-
-  it "needs a license granting metrics" do
-    claims = TestLicense.claims
-    claims["features"] = JSON::Any.new([JSON::Any.new("workflows")])
-    with_license(TestLicense.sign(claims)) { expect_raises(JoobQPro::LicenseError, /metrics/) { Prom.render } }
-    with_license(nil) { expect_raises(JoobQPro::LicenseError) { Prom.render } }
   end
 end

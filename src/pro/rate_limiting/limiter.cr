@@ -43,12 +43,11 @@ module JoobQPro
     # Reserve before invoking user code. Failed executions consume the permit;
     # unknown Redis outcomes fail closed. No separate check/increment race.
     def self.reserve(key : String, limit : RateLimit, client : Redis::PooledClient = redis) : Permit
-      Licensing.permit!("rate_limiting")
       admit(key, limit, client)
     end
 
     # :nodoc:
-    # `reserve` without the license check, for `RateLimitMiddleware`, which checked the license when it was built.
+    # What `reserve` and `RateLimitMiddleware` both run.
     def self.admit(key : String, limit : RateLimit, client : Redis::PooledClient = redis) : Permit
       result = client.eval(RESERVE, ["#{REDIS_KEY_PREFIX}:v1:#{key}"],
         [limit.period.total_milliseconds.to_i64.to_s, limit.count.to_s, UUID.random.to_s]).as(Array)
@@ -196,10 +195,6 @@ module JoobQPro
   # Middleware for rate limiting
   class RateLimitMiddleware
     include JoobQ::Middleware
-
-    def initialize
-      Licensing.permit!("rate_limiting")
-    end
 
     def matches?(job : JoobQ::Job, queue : JoobQ::BaseQueue) : Bool
       # Apply to jobs that have rate limiting configured

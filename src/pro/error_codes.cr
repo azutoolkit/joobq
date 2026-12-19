@@ -1,32 +1,16 @@
 require "json"
 
 module JoobQPro
-  # JoobQ Pro's diagnostic codes, in the ranges JoobQ Core leaves to it: JQ-6xx licensing, JQ-7xx workflows.
-  # JQ-780..789 are reserved for batches, uniqueness and rate limits. The mechanism, the JSON shape and the URL
-  # (https://joobq.io/errors/JQ-601) are Core's (`JoobQ::ErrorCode`); the website builds one page per code from
+  # JoobQ Pro's diagnostic codes, in the range JoobQ Core leaves to it: JQ-7xx workflows. JQ-780..789 are reserved
+  # for batches, uniqueness and rate limits. The mechanism, the JSON shape and the URL
+  # (https://joobq.io/errors/JQ-701) are Core's (`JoobQ::ErrorCode`); the website builds one page per code from
   # `JoobQ::ErrorCodes.to_json` and `JoobQPro::ErrorCodes.to_json` together.
   #
   # Codes are permanent: never renumber a code, never reuse a retired one, never change what a code means. Add new
-  # codes at the end of their range.
+  # codes at the end of their range. JQ-601..605 were the licence-key errors of the separate joobq_pro shard (up to
+  # 0.8.0); they are retired and must not be given a new meaning.
   module ErrorCodes
     private CATALOG = {
-      ::JoobQ::ErrorCode.new("JQ-601", "No JoobQ Pro license key",
-        "A Pro feature was used and no license key is set, or the file that should hold it is empty or unreadable.",
-        "Set JOOBQ_PRO_LICENSE, JOOBQ_PRO_LICENSE_FILE or JoobQPro::Licensing.key to a key from https://app.joobq.io."),
-      ::JoobQ::ErrorCode.new("JQ-602", "Invalid JoobQ Pro license key",
-        "The key is malformed or its claims are not acceptable: not a JWT, wrong issuer or type, not valid yet, or a " \
-        "retired developer key.",
-        "Copy the key again from https://app.joobq.io; if the message says the key is not valid yet, check this host's clock."),
-      ::JoobQ::ErrorCode.new("JQ-603", "JoobQ Pro license key expired",
-        "The key is past its expiry and, for a paid key, past its 7-day grace, so new Pro work is refused; runs in " \
-        "flight finish.",
-        "Renew the license at https://app.joobq.io and give the process the new key; it is picked up without a restart."),
-      ::JoobQ::ErrorCode.new("JQ-604", "JoobQ Pro license signature not trusted",
-        "The key was not signed by a key this build trusts, or its signature is damaged.",
-        "Use a key issued by https://app.joobq.io, unaltered; a custom build must trust the portal key that signed it."),
-      ::JoobQ::ErrorCode.new("JQ-605", "Feature not in the license",
-        "The license is valid but does not include the Pro feature that was used.",
-        "Get a license that includes the feature named in the message at https://app.joobq.io."),
       ::JoobQ::ErrorCode.new("JQ-701", "Workflow not found",
         "No workflow run has this id (for a replay, the archive has no copy either).",
         "Check the id; a run that was deleted by retention is gone unless it was archived."),
@@ -111,8 +95,8 @@ module JoobQPro
     end
   end
 
-  # Gives an exception class a diagnostic code: `joobq_pro_error_code "JQ-601"` in the class body. The message then
-  # ends with ` [JQ-601] https://joobq.io/errors/JQ-601` exactly once; a subclass inherits the code unless it
+  # Gives an exception class a diagnostic code: `joobq_pro_error_code "JQ-701"` in the class body. The message then
+  # ends with ` [JQ-701] https://joobq.io/errors/JQ-701` exactly once; a subclass inherits the code unless it
   # declares its own. Constructors are untouched.
   module Coded
     macro joobq_pro_error_code(code)

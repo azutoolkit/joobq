@@ -16,7 +16,6 @@ module JoobQPro
       @interval : Time::Span = 1.second,
       @error_backoff : Time::Span = 5.seconds,
     )
-      Licensing.require!("metrics")
       # A supplied Hash is copied. Use a shared registry for dynamic registration.
       @registry = metrics.is_a?(MetricsRegistry) ? metrics : MetricsRegistry.new(metrics)
       @process_id = Process.pid

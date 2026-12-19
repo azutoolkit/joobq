@@ -1,30 +1,22 @@
-require "joobq"
+# JoobQ Pro: durable workflows, batches, unique jobs, rate limits across processes, metrics and alert rules, on top
+# of JoobQ. It is part of the `joobq` shard and loaded on request: `require "joobq/pro"`. `require "joobq"` alone
+# does not load it.
+require "./joobq"
 require "json"
 
-require "./error_codes"
-require "./license/*"
-require "./log/*"
-require "./metrics/*"
-require "./timeout/*"
-require "./batches/*"
-require "./rate_limiting/*"
-require "./unique_jobs/*"
-require "./durable/*"
-require "./workflows/workflows"
+require "./pro/error_codes"
+require "./pro/log/*"
+require "./pro/metrics/*"
+require "./pro/timeout/*"
+require "./pro/batches/*"
+require "./pro/rate_limiting/*"
+require "./pro/unique_jobs/*"
+require "./pro/durable/*"
+require "./pro/workflows/workflows"
 
 module JoobQPro
+  # The version of the `joobq` shard, which this is part of.
   VERSION = {{ read_file("#{__DIR__}/../shard.yml").lines.find(&.starts_with?("version:")).split(":")[1].strip }}
-
-  # Verifies the license now and logs the outcome; true when it is valid. Optional: every Pro entry point checks
-  # the license itself (`Licensing.require!`) and raises `LicenseError` without one.
-  def self.init : Bool
-    validate_license
-  end
-
-  # Verifies the license now and logs the outcome; true when it is valid.
-  def self.validate_license : Bool
-    Licensing.validate_license!
-  end
 
   # How long `shutdown` waits for all workers to stop.
   SHUTDOWN_TIMEOUT = 15.seconds
@@ -81,35 +73,5 @@ module JoobQPro
       end
     end
     all
-  end
-
-  # True when a valid license is present.
-  def self.licensed? : Bool
-    Licensing.licensed?
-  end
-
-  # The valid license, or nil.
-  def self.license : License?
-    Licensing.current_license
-  end
-
-  # True when the license allows `feature`.
-  def self.feature?(feature : String) : Bool
-    Licensing.feature_available?(feature)
-  end
-
-  # The plan's name, or nil without a valid license.
-  def self.tier : String?
-    Licensing.tier
-  end
-
-  # Runs the block when the license allows `feature`; otherwise logs why and returns nil.
-  def self.with_feature(feature : String, &)
-    if feature?(feature)
-      yield
-    else
-      Licensing::Log.warn { "JoobQ Pro feature #{feature} needs a valid license. Get a key at #{Licensing::GET_KEY_URL}" }
-      nil
-    end
   end
 end

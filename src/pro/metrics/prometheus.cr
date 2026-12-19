@@ -2,7 +2,7 @@ module JoobQPro
   # Workflow engine metrics in the Prometheus text format. The counters and histograms are kept in this process's
   # memory (they restart at zero), so scrape every process and aggregate in the query; the queue backlog is read
   # from Redis at render time and is the same in every process. Recording is lock-free and allocates nothing; only
-  # `render` allocates and checks the license. There is no scrape route: serve `render` from your own HTTP handler
+  # `render` allocates. There is no scrape route: serve `render` from your own HTTP handler
   # with content type `text/plain; version=0.0.4`.
   module Prometheus
     Log = ::Log.for("joobq_pro.prometheus")
@@ -64,11 +64,9 @@ module JoobQPro
     # Retries committed by the retry policy; a manual `Client#retry_step` is not counted.
     ACTIVITY_RETRIES = Counter.new
 
-    # Writes the metrics as Prometheus text exposition; raises `LicenseError` (before writing anything) unless the
-    # license grants `metrics`. The backlog of `queues` (default: every configured JoobQ queue) is read now, in one
+    # Writes the metrics as Prometheus text exposition. The backlog of `queues` (default: every configured JoobQ queue) is read now, in one
     # pipelined round trip, before anything is written; when Redis does not answer the backlog family is left out.
     def self.render(io : IO, queues : Array(String)? = nil) : Nil
-      Licensing.require!("metrics")
       queues ||= JoobQ.queues.keys
       sizes = backlog_sizes(queues)
       histogram io, "joobq_pro_workflow_decision_seconds", "Time of an orchestrator pass that commits a decision: load, decide and commit.", DECISION_SECONDS

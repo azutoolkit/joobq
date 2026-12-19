@@ -1,4 +1,4 @@
-require "joobq"
+require "../../joobq"
 require "./metrics"
 require "./metrics_collector"
 require "./registry"
@@ -77,7 +77,6 @@ module JoobQPro
       end
 
       def initialize
-        Licensing.require!("metrics")
         @registry = MetricsRegistry.new
         @metrics_collector = MetricsCollector.new(@registry)
         @metrics_collector.start_metrics_collection

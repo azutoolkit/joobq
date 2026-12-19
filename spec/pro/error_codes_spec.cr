@@ -1,6 +1,6 @@
-require "./license/license_support"
+require "./spec_helper"
 
-private SRC = File.expand_path("../src", __DIR__)
+private SRC = File.expand_path("../../src/pro", __DIR__)
 
 private alias W = JoobQPro::Workflows
 
@@ -16,11 +16,6 @@ private macro coded(code, area, klass)
 end
 
 private CODED = [
-  coded("JQ-601", 6, JoobQPro::MissingLicenseError),
-  coded("JQ-602", 6, JoobQPro::InvalidLicenseError),
-  coded("JQ-603", 6, JoobQPro::ExpiredLicenseError),
-  coded("JQ-604", 6, JoobQPro::LicenseSignatureError),
-  coded("JQ-605", 6, JoobQPro::FeatureNotLicensedError),
   coded("JQ-712", 7, W::ConflictError),
   coded("JQ-713", 7, W::MigrationConflict),
   coded("JQ-714", 7, W::UpdateTimeout),
@@ -75,7 +70,7 @@ describe JoobQPro::ErrorCodes do
     codes.should_not be_empty
     codes.uniq.size.should eq(codes.size)
     JoobQPro::ErrorCodes.all.each do |entry|
-      entry.code.should match(/\AJQ-[67]\d\d\z/)
+      entry.code.should match(/\AJQ-7\d\d\z/)
       entry.url.should eq("https://joobq.io/errors/#{entry.code}")
       entry.title.should_not be_empty
       entry.summary.should_not be_empty
@@ -133,7 +128,7 @@ describe JoobQPro::Coded do
   end
 
   it "puts the title before the suffix when the message is nil" do
-    [JoobQPro::MissingLicenseError.new, W::UpdateTimeout.new, W::ConflictError.new, W::ArchiveError.new].each do |error|
+    [W::UpdateTimeout.new, W::ConflictError.new, W::ArchiveError.new].each do |error|
       entry = error.as(JoobQPro::Coded).joobq_pro_error_code
       error.message.should eq("#{entry.title}#{suffix(entry.code)}")
     end
@@ -172,8 +167,6 @@ describe JoobQPro::Coded do
   end
 
   it "leaves the uncoded errors as they were" do
-    JoobQPro::LicenseError.new("plain").should_not be_a(JoobQPro::Coded)
-    JoobQPro::LicenseError.new("plain").message.should eq("plain")
     JoobQPro::RateLimitExceeded.new("slow").message.should eq("slow")
     W::NonRetryableError.new("declined").message.should eq("declined")
     W::NonRetryableError.new("declined").joobq_error_code.code.should eq("JQ-302")
@@ -188,48 +181,6 @@ describe "error codes on real errors" do
     absent = W::ScheduleNotFound.new("nightly")
     absent.id.should eq("nightly")
     absent.message.should eq("schedule nightly not found#{suffix("JQ-721")}")
-  end
-
-  it "JQ-6xx: a missing, malformed, forged, expired key, and a feature outside the license" do
-    with_license(nil) do
-      error = expect_raises(JoobQPro::MissingLicenseError, GET_A_KEY) { JoobQPro::Licensing.require!("workflows") }
-      ends_once(error.message, "JQ-601")
-      warning = JoobQPro::Licensing.validation_warnings.first
-      # The code and its URL come last, once each, with no period glued to the URL.
-      warning.should end_with("Get a key at https://app.joobq.io#{suffix("JQ-601")}")
-      warning.scan("JQ-601").size.should eq(2)
-    end
-    with_license("not-a-jwt") do
-      error = expect_raises(JoobQPro::InvalidLicenseError, /needs a valid license: the key is not a JWT/) do
-        JoobQPro::Licensing.require!("workflows")
-      end
-      ends_once(error.message, "JQ-602")
-    end
-    with_license(TestLicense.sign(pair: TestLicense::KeyPair.new)) do
-      error = expect_raises(JoobQPro::LicenseSignatureError, GET_A_KEY) { JoobQPro::Licensing.require!("workflows") }
-      ends_once(error.message, "JQ-604")
-    end
-    with_license(TestLicense.sign(TestLicense.claims("paid", 30.days, Time.utc - 60.days))) do
-      error = expect_raises(JoobQPro::ExpiredLicenseError, GET_A_KEY) { JoobQPro::Licensing.require!("workflows") }
-      ends_once(error.message, "JQ-603")
-    end
-    only_batches = TestLicense.claims.merge({"features" => JSON::Any.new([JSON::Any.new("batches")])})
-    with_license(TestLicense.sign(only_batches)) do
-      [-> { JoobQPro::Licensing.require!("workflows") }, -> { JoobQPro::Licensing.permit!("workflows") }].each do |call|
-        error = expect_raises(JoobQPro::FeatureNotLicensedError, /feature workflows is not in this license/) { call.call }
-        ends_once(error.message, "JQ-605")
-      end
-    end
-  end
-
-  it "keeps the base LicenseError uncoded" do
-    with_license(TestLicense.paid, {"CRYSTAL_ENV" => "production"}) do
-      error = expect_raises(JoobQPro::LicenseError, /cannot be replaced in production/) do
-        JoobQPro::Licensing.trusted_keys = TestLicense.keys
-      end
-      error.should_not be_a(JoobQPro::Coded)
-      error.message.to_s.should_not contain("[JQ-")
-    end
   end
 
   it "JQ-720: a bad cron expression is a ScheduleError" do

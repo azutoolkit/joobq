@@ -46,7 +46,6 @@ module JoobQPro::Workflows
     getter client : Client
 
     def initialize(@store : Store = Store.new, client : Client? = nil)
-      JoobQPro::Licensing.permit!("workflow_schedules")
       @client = client || Client.new(@store)
       # One store, one namespace: a client of another store would start a schedule's runs in another namespace.
       raise ArgumentError.new("the client must use the schedules' store") unless @client.store.same?(@store)
@@ -84,7 +83,6 @@ module JoobQPro::Workflows
 
     # Raises ScheduleError for a bad definition or an id that is taken.
     def create(schedule : Schedule, now : Int64 = Time.utc.to_unix_ms) : Schedule
-      JoobQPro::Licensing.require!("workflow_schedules") # new work: refused on a lapsed license
       schedule.validate!
       check_attributes(schedule)
       following = schedule.next_fire(now)
@@ -101,8 +99,6 @@ module JoobQPro::Workflows
     # (cron, interval, zone, start or end) recomputes the next fire time from now; pausing stops it firing, and
     # resuming continues from now (fire times during the pause are not run).
     def update(schedule : Schedule, now : Int64 = Time.utc.to_unix_ms) : Schedule
-      # Changing or resuming a schedule is new work; pausing one is always allowed.
-      JoobQPro::Licensing.require!("workflow_schedules") unless schedule.paused
       current = get(schedule.id) || raise ScheduleNotFound.new(schedule.id)
       schedule.created_at = current.created_at
       schedule.updated_at = now
@@ -276,9 +272,6 @@ module JoobQPro::Workflows
                st : Hash(String, String)) : Launched
       return Launched.new(Launch::Started, run_id, false) if @store.exists?(run_id) # an earlier attempt got this far
 
-      # Firing is new work: refused on a lapsed license, before an overlap policy can cancel the previous run.
-      JoobQPro::Licensing.require!("workflow_schedules")
-
       if policy != OverlapPolicy::AllowAll && (previous = running_workflow(st))
         case policy
         in .skip?
@@ -398,7 +391,6 @@ module JoobQPro::Workflows
     getter owner : String
 
     def initialize(@schedules : Schedules, @owner : String = UUID.random.to_s)
-      JoobQPro::Licensing.permit!("workflow_schedules")
       @buffered_offset = 0
       @closed = false
       @lease_lock = Sync::Mutex.new
@@ -453,10 +445,6 @@ module JoobQPro::Workflows
     # Fires everything due by `now`; returns how many runs it started or accounted for (0 when not the leader).
     def tick(now : Int64 = Time.utc.to_unix_ms) : Int32
       return 0 unless leader?
-      # On a lapsed license nothing fires: due times stay where they are, for the schedule's catch-up rules to
-      # handle once a valid key is back.
-      return 0 unless JoobQPro::Licensing.feature_available?("workflow_schedules")
-
       claimed = store.redis.eval(Store::CLAIM, [@schedules.due_key], [now.to_s, BATCH.to_s, CLAIM_LEASE_MS.to_s]).as(Array).map(&.to_s)
       handled = 0
       claimed.each do |id|

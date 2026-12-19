@@ -58,7 +58,6 @@ module JoobQPro
       @mutex : Mutex
 
       def initialize
-        Licensing.require!("metrics")
         @wait_time_histograms = {} of String => Histogram
         @execution_time_histograms = {} of String => Histogram
         @global_wait_time = Histogram.new("global_wait_time")

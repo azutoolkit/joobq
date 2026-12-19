@@ -9,7 +9,6 @@ module JoobQPro::Workflows
 
     def initialize(@runtime : JoobQ::Delivery::Runtime, @history : Store, @queue : String,
                    @timeout : Time::Span)
-      JoobQPro::Licensing.permit!("delivery_bridge")
       raise ArgumentError.new("bridge history/runtime mismatch") unless @runtime.store.redis.same?(@history.redis)
       raise ArgumentError.new("activity timeout must be positive") unless @timeout >= 1.millisecond
       # One namespace concept: a named workflow namespace runs only on the delivery runtime of the same name (the

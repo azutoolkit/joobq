@@ -10,7 +10,6 @@ module JoobQPro::Workflows
     MAX_DECIDE_FAILURES =  5
 
     def initialize(@store : Store, @definitions : DefinitionCache, @owner : String = UUID.random.to_s)
-      JoobQPro::Licensing.permit!("workflows")
       @children = ChildCoordinator.new(@store, @definitions)
       @failing = Set(String).new # workflows with a failure on record; guards the cheap clear
       @failing_lock = Sync::Mutex.new

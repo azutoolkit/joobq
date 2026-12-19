@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Check GitBook navigation, relative links, markup, and executable examples."""
 import argparse
-import os
 from collections import Counter
 from pathlib import Path
 import re
@@ -150,27 +149,14 @@ def row_errors(page_text, label, manifest, source, required):
     return []
 
 
-PRO_NOT_CHECKED = "Pro row not checked (no joobq-pro checkout)"
-
-
-def pro_manifest(root, pro_checkout=None):
-    """shard.yml of a joobq-pro checkout (the given one, JOOBQ_PRO_CHECKOUT, or a sibling of the repository), or None."""
-    manifest = Path(pro_checkout or os.environ.get("JOOBQ_PRO_CHECKOUT") or root.parent / "joobq-pro") / "shard.yml"
-    return manifest if manifest.is_file() else None
-
-
-def compatibility_errors(root, pro_checkout=None):
-    """docs/reference/compatibility.md names the shard.yml version of JoobQ (Core), and of JoobQ Pro when its checkout is at hand."""
+def compatibility_errors(root):
+    """docs/reference/compatibility.md names the shard.yml version of JoobQ (Core). JoobQ Pro is part of the same shard."""
     manifest = root / "shard.yml"
     page = root / "docs" / "reference" / "compatibility.md"
     if not manifest.is_file() or not page.is_file():
         return []
     text = page.read_text()
-    errors = row_errors(text, "JoobQ (Core)", manifest, "shard.yml", True)
-    pro = pro_manifest(root, pro_checkout)
-    if pro:
-        errors += row_errors(text, "JoobQ Pro", pro, "joobq-pro/shard.yml", False)
-    return errors
+    return row_errors(text, "JoobQ (Core)", manifest, "shard.yml", True)
 
 
 def check(root):
@@ -267,8 +253,6 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    if not pro_manifest(args.root.resolve()):
-        print(f"NOTE {PRO_NOT_CHECKED}: joobq-pro is private, so CI cannot check the version of the JoobQ Pro row of docs/reference/compatibility.md")
     print("PASS GitBook navigation, links, markup, and executable examples")
     return 0
 

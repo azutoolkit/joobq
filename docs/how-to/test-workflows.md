@@ -30,13 +30,11 @@ end
 ```
    Run `crystal spec spec/checkout_spec.cr`.
 3. Test execution against a dedicated Redis with the same locked dependencies as production: success, a transient retry, a permanent failure, compensation, a signal timeout, and a restart while work waits. Assert the business effect and the final status.
-4. Run the documentation's Pro fixtures the same way from the joobq repository:
+4. Run the documentation's Pro examples the same way from the joobq repository:
 
 ```sh
-cd examples/docs/pro
-shards install --frozen
-cd ../../..
-JOOBQ_PRO_LICENSE=<your key> python3 scripts/test_docs_examples.py --edition pro
+shards install
+python3 scripts/test_docs_examples.py --edition pro
 ```
 
 ## Verify

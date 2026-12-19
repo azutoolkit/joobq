@@ -18,8 +18,8 @@
 ---
 
 JoobQ is the open-source core of [joobq.io](https://www.joobq.io). This shard runs jobs in any Crystal program, straight on
-your Redis, with no server and no licence key. Worker SDKs for nine more languages, durable workflows and an operator
-console build on it: see [Beyond Crystal](#beyond-crystal-sdks-workflows-and-a-console).
+your Redis, with no server and no licence key. Durable workflows ship in the same shard (`require "joobq/pro"`); worker
+SDKs for nine more languages and an operator console build on it: see [Beyond Crystal](#beyond-crystal-sdks-workflows-and-a-console).
 
 ## Quickstart
 
@@ -31,7 +31,7 @@ You need Crystal 1.22 or newer and a Redis 6.2 or newer server on `localhost:637
 dependencies:
   joobq:
     github: azutoolkit/joobq
-    version: ~> 0.8.3
+    version: ~> 0.9.0
 ```
 
 **2. Write a job and a worker** in `src/worker.cr`:
@@ -81,7 +81,7 @@ Next: the [first background job tutorial](docs/tutorials/first-background-job.md
 | --- | --- | --- |
 | Jobs, retries, dead letters and cron in a Crystal application | This shard | MIT, free |
 | Workers in Python, TypeScript, Ruby, Go, Rust, Java, PHP, .NET or Elixir, on queues every language shares | The [JoobQ SDKs](https://www.joobq.io/languages) | SDKs are MIT; they connect to a JoobQUI server |
-| Durable workflows, sagas with compensation, batches, unique jobs, rate limits | [JoobQ Pro](https://www.joobq.io/workflows) | Commercial, included with every JoobQUI licence |
+| Durable workflows, sagas with compensation, batches, unique jobs, rate limits | [JoobQ Pro](docs/explanation/pro-features.md), in this shard: `require "joobq/pro"` | MIT, free |
 | A console for operators: live queues, dead-letter triage, roles, audit log | [JoobQUI](https://www.joobq.io/console), self-hosted on your servers | Commercial, 14-day trial without a card |
 
 [![The JoobQUI console: live throughput, latency percentiles, queues and dead letters](./joobqui-console.webp)](https://www.joobq.io/console)
@@ -245,7 +245,7 @@ Add the following to your `shard.yml`:
 dependencies:
   joobq:
     github: azutoolkit/joobq
-    version: ~> 0.8.3
+    version: ~> 0.9.0
 ```
 
 Then run:

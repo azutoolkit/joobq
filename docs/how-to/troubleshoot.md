@@ -24,9 +24,9 @@ The legacy queue view does not automatically include Delivery receipts or Pro wo
 
 The management API was enabled without any nonempty role token. Either disable the API when it is not needed, or configure [management credentials](secure-management-access.md). `forge` logs `Rest API Enabled: true` or `false` at start.
 
-## Pro cannot be installed or activated
+## Pro cannot be loaded
 
-Verify private repository access in the same build environment running Shards. Keep tokens out of `shard.yml`. Check the Pro dependency graph and license configuration independently; these are different concerns. Follow [Adding Pro](add-pro.md).
+Pro is part of the `joobq` shard from 0.9.0 and needs no licence key and no extra dependency. `can't find file 'joobq/pro'` means the installed `joobq` is older than 0.9.0: check `shard.lock`. An application that still depends on the retired `joobq_pro` shard should drop that entry and follow [Add Pro](add-pro.md).
 
 ## Compilation fails after an upgrade
 

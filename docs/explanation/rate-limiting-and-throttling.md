@@ -92,7 +92,7 @@ Pro rate limit, 2 per second on the job class, shared through Redis (run with th
 
 <!-- example: pro/rate_limit.cr -->
 ```crystal
-require "joobq_pro"
+require "joobq/pro"
 
 STARTED = Time.instant
 
@@ -169,5 +169,5 @@ A Core throttle in each of five processes allows five times the limit. A Pro per
 ## Next steps
 
 - [Workers and concurrency](workers-and-concurrency.md): limit jobs at once instead of starts per second.
-- [Add Pro](../how-to/add-pro.md): add `joobq_pro` to the application.
+- [Add Pro](../how-to/add-pro.md): load Pro in the application.
 - [Batches and unique jobs](distributed-coordination.md): the other Pro coordination services.

@@ -23,7 +23,7 @@ flowchart LR
 | Part | What it is | Label on pages |
 | --- | --- | --- |
 | JoobQ | The open-source `joobq` shard: jobs, queues, workers, retries, dead letters, scheduling | **Core** |
-| JoobQ Pro | The `joobq_pro` shard: workflows, sagas, rate limits, batches, metrics | **Pro** |
+| JoobQ Pro | Part of the same shard, loaded with `require "joobq/pro"`: workflows, sagas, rate limits, batches, metrics | **Pro** |
 | JoobQUI | The console, `/api/v1`, `/metrics` and the SDK gateway, run on your servers | **JoobQUI** |
 
 Versions are stated once, on the [compatibility page](reference/compatibility.md). Features that are not shipped yet are labelled **Roadmap**, and ones that are shipped but still settling are labelled **Preview**.

@@ -17,7 +17,7 @@ description: Build a typed workflow, start a run, and follow its result through 
 {% code title="src/order_workflow.cr" %}
 <!-- example: pro/first_workflow.cr -->
 ```crystal
-require "joobq_pro"
+require "joobq/pro"
 include JoobQPro::Workflows::DSL
 
 struct OrderInput

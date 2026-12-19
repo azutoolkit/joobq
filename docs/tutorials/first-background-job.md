@@ -27,7 +27,7 @@ version: 0.1.0
 dependencies:
   joobq:
     github: azutoolkit/joobq
-    version: ~> 0.8
+    version: ~> 0.9
 ```
 {% endcode %}
 
@@ -48,7 +48,7 @@ I: Fetching https://github.com/ysbaddaden/pool.git
 I: Installing pool (0.2.4)
 I: Installing redis (2.9.1)
 I: Installing cron_parser (0.4.0)
-I: Installing joobq (0.8.3)
+I: Installing joobq (0.9.0)
 I: Writing shard.lock
 ```
 {% endstep %}

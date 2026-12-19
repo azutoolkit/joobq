@@ -19,7 +19,7 @@ description: Limit how often a job class starts across every worker process, wit
 
 <!-- example: pro/rate_limit.cr -->
 ```crystal
-require "joobq_pro"
+require "joobq/pro"
 
 STARTED = Time.instant
 

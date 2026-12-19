@@ -16,7 +16,7 @@ module JoobQ
     end
   end
 
-  # What the joobq-pro workflow engine does: put a hand-built Queue into the registry from outside the YAML/DSL path.
+  # What JoobQ Pro's workflow engine (src/pro/workflows) does: put a hand-built Queue into the registry from outside the YAML/DSL path.
   describe "a queue registered from outside the DSL" do
     store = JoobQ.store.as(RedisStore)
     redis = store.redis

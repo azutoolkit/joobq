@@ -1,12 +1,12 @@
 ---
-description: Which feature is in the open-source core, in the Pro shard and in the JoobQUI console, row by row.
+description: Which feature is in the core, in JoobQ Pro and in the JoobQUI console, row by row.
 ---
 
 # Open Source vs Pro vs JoobQUI feature matrix
 
 *Reference · Core · Pro · JoobQUI*
 
-"Pro" includes everything in Core. "JoobQUI" is what the console and its API add to whatever your workers run. **Preview** is shipped but still settling; **Roadmap** is not shipped.
+Core and Pro are one MIT-licensed shard: `require "joobq"` loads Core, `require "joobq/pro"` loads both, so "Pro" includes everything in Core. "JoobQUI" is what the console and its API add to whatever your workers run. **Preview** is shipped but still settling; **Roadmap** is not shipped.
 
 ## Jobs and queues
 

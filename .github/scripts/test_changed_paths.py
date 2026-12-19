@@ -92,5 +92,19 @@ class ChangedSinceLastSuccess(unittest.TestCase):
                 self.assertIsNone(changed_paths.changed("HEAD"))
 
 
+class EventsWithoutAPush(unittest.TestCase):
+    def run_main(self, event):
+        with tempfile.NamedTemporaryFile("r", suffix=".out") as output:
+            env = {"GITHUB_EVENT_NAME": event, "GITHUB_REF": "refs/heads/master", "GITHUB_OUTPUT": output.name}
+            with mock.patch.dict(os.environ, env, clear=True), mock.patch("sys.stdout"):
+                changed_paths.main()
+            return dict(line.split("=", 1) for line in output.read().split())
+
+    def test_a_nightly_run_checks_everything_without_rebuilding_the_image(self):
+        result = self.run_main("schedule")
+        self.assertEqual({"code": "true", "book": "true", "examples": "true", "image": "false"},
+                         {group: result[group] for group in ("code", "book", "examples", "image")})
+
+
 if __name__ == "__main__":
     unittest.main()

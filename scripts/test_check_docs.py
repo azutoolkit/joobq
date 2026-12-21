@@ -2,11 +2,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from check_docs import anchors, check, compatibility_errors, gitbook_errors, landing_errors, markup_errors, nodoc_errors, spec_reference_errors
+from check_docs import anchors, check, compatibility_errors, landing_errors, markup_errors, nodoc_errors, spec_reference_errors
 
 
 class DocumentationChecks(unittest.TestCase):
-    def test_gitbook_nesting(self):
+    def test_block_nesting(self):
         self.assertEqual([], markup_errors('{% tabs %}\n{% tab title="Core" %}\n{% hint style="info" %}Text{% endhint %}\n{% endtab %}\n{% endtabs %}'))
         self.assertTrue(markup_errors('{% tabs %}{% tab title="Core" %}{% endtabs %}'))
 
@@ -27,7 +27,6 @@ class DocumentationChecks(unittest.TestCase):
             root = Path(directory)
             docs = root / 'docs'
             docs.mkdir()
-            (root / '.gitbook.yaml').write_text('root: ./docs/\nstructure:\n  readme: README.md\n  summary: SUMMARY.md\n')
             (docs / 'SUMMARY.md').write_text('* [Introduction](README.md)\n')
             (docs / 'README.md').write_text('---\ndescription: Test.\n---\n# Intro\n[Bad](missing.md)\n[Escape](../../outside.md)\n[Anchor](README.md#missing)\n<!-- example: core/first_job.cr -->\n```crystal\nputs "changed"\n```\n')
             (docs / 'orphan.md').write_text('# Orphan\n')
@@ -76,33 +75,6 @@ class DocumentationChecks(unittest.TestCase):
             (root / 'src').mkdir()
             (root / 'src' / 'a.cr').write_text('# :nodoc:\n#\n# Internal.\ndef a\nend\n\n# Prose first.\n#\n# :nodoc:\ndef b\nend\n')
             self.assertEqual(['src/a.cr:9: `:nodoc:` must be the first line of its comment'], nodoc_errors(root))
-
-    def test_gitbook_configuration(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            (root / 'docs' / 'how-to').mkdir(parents=True)
-            (root / 'docs' / 'how-to' / 'new.md').write_text('# New\n')
-            (root / 'docs' / 'how-to' / 'live.md').write_text('# Live\n')
-            space = 'root: ./docs/\nstructure:\n  readme: README.md\n  summary: SUMMARY.md\n'
-            site = 'site:\n  structure:\n    - type: space\n      key: space-docs\n      content:\n        directory: ./docs\n'
-            (root / '.gitbook.yaml').write_text(space + 'redirects:\n  old: how-to/new.md\n  # a comment\n  gone: how-to/missing.md\n'
-                                                  '  how-to/live: how-to/new.md\n  old: how-to/live.md\n')
-            (root / 'gitbook-docs.yaml').write_text(site.replace('./docs', './elsewhere'))
-            errors = '\n'.join(gitbook_errors(root))
-            for expected in ('redirect target missing: gone -> how-to/missing.md', 'redirect source is a live page: how-to/live',
-                             'duplicate redirect source: old', 'gitbook-docs.yaml: directory does not exist: ./elsewhere',
-                             'gitbook-docs.yaml: no space maps ./docs/'):
-                self.assertIn(expected, errors)
-            (root / '.gitbook.yaml').write_text(space + 'redirects:\n  old: how-to/new.md\n')
-            (root / 'gitbook-docs.yaml').write_text(site)
-            self.assertEqual([], gitbook_errors(root))
-            (root / '.gitbook.yaml').write_text('redirects:\n  old: ../outside.md\n' + space)
-            (root / 'gitbook-docs.yaml').write_text(site.replace('./docs', '"./docs"'))
-            self.assertEqual(['.gitbook.yaml: redirect target missing: old -> ../outside.md'], gitbook_errors(root))
-            (root / '.gitbook.yaml').write_text(space + 'redirects:\n  old: how-to/new.md\n')
-            self.assertEqual([], gitbook_errors(root))  # a quoted directory is the same directory
-            (root / 'gitbook-docs.yaml').unlink()
-            self.assertEqual(['missing gitbook-docs.yaml'], gitbook_errors(root))
 
     def test_section_landing_lists_each_page_with_scope(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -11,7 +11,7 @@
 [![Crystal](https://img.shields.io/badge/crystal-%3E%3D%201.22.0-black)](docs/reference/compatibility.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Quickstart](#quickstart) • [Documentation](https://azutoolkit.github.io/azu/docs/joobq/) • [Other languages, workflows, console](#beyond-crystal-sdks-workflows-and-a-console) • [joobq.io](https://www.joobq.io)
+[Quickstart](#quickstart) • [Documentation](https://azutoolkit.org/docs/joobq/) • [Other languages, workflows, console](#beyond-crystal-sdks-workflows-and-a-console) • [joobq.io](https://www.joobq.io)
 
 </div>
 

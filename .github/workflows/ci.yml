@@ -5,13 +5,13 @@ name: CI
 #
 #   code     src/, spec/, config/, shard files, the integration scripts  ->  specs (5 Redis legs; Core and Pro) and the Crystal floor
 #                                                                           and latest (2 legs; latest is not gating), then the release
-#   book     docs/, examples/docs/, .gitbook.yaml, gitbook-docs.yaml     ->  documentation checks
+#   book     docs/, examples/docs/                                       ->  documentation checks
 #   examples examples/docs/, src/, the docs example runner               ->  documentation programs: Core's on the released
 #                                                                           graph, Pro's on this checkout
 #   image    .github/ci-image/                                           ->  rebuild the CI image first
 #
-# A push that touches none of them (README, CHANGELOG, design notes, ...) runs `changes` and stops. GitBook itself syncs
-# from master through its GitHub app; this workflow only checks that the files it reads are sound.
+# A push that touches none of them (README, CHANGELOG, design notes, ...) runs `changes` and stops. The docs portal
+# (https://azutoolkit.org/docs/joobq/) builds docs/ from master; this workflow only checks that the files it reads are sound.
 #
 # The nightly run checks everything, like a manual run, so a new Crystal `latest` or a moved dependency shows up even when
 # nobody pushes. It never releases (only a push does) and never rebuilds the CI image.

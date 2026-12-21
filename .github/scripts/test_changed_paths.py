@@ -15,8 +15,6 @@ def groups(*paths):
 class ChangedPaths(unittest.TestCase):
     def test_docs_only_runs_the_book_alone(self):
         self.assertEqual(["book"], groups("docs/how-to/install.md", "docs/SUMMARY.md"))
-        self.assertEqual(["book"], groups(".gitbook.yaml"))
-        self.assertEqual(["book"], groups("gitbook-docs.yaml"))
 
     def test_example_programs_run_the_book_and_the_examples(self):
         self.assertEqual(["book", "examples"], groups("examples/docs/core/first_job.cr"))

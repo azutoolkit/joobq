@@ -110,7 +110,7 @@ Java, .NET and Elixir are in the [SDK install guide](https://www.joobq.io/docs/d
 
 Start with the **[unified JoobQ and JoobQ Pro documentation](docs/README.md)**: released-version quick starts, Core concepts, Pro workflows, configuration, and recovery guides. [Adding Pro](docs/how-to/add-pro.md) explains repository access, the compatible dependency pair, and feature setup.
 
-For workflows, follow the [typed DSL quick start](docs/tutorials/first-pro-workflow.md), available since **JoobQ Pro v0.2.2**, then explore [sequential and parallel flows](docs/tutorials/parallel-workflow-dsl.md). The authoring API remains a preview; existing constructors remain supported.
+For workflows, follow the [typed DSL quick start](docs/tutorials/first-pro-workflow.md), part of the `joobq` shard since **0.9.0** (`require "joobq/pro"`), then explore [sequential and parallel flows](docs/tutorials/parallel-workflow-dsl.md). The authoring API remains a preview; existing constructors remain supported.
 
 Explore task-based [Guides](docs/how-to/README.md), reusable [Design Patterns](docs/explanation/application-architecture.md), [Production Deployment](docs/explanation/application-architecture.md), and [preparing a cloud deployment](docs/how-to/prepare-a-cloud-deployment.md) on your own infrastructure.
 
@@ -795,10 +795,10 @@ The MIT License (MIT). Please see License File for more information.
 [Crystal Language](https://crystal-lang.org/)
 [Redis](https://redis.io/)
 
-### Enterprise hardening branch
+### Enterprise hardening
 
 The delivery/storage migration is tracked in [the implementation status](design/implementation-status.md).
-The experimental [delivery ledger](design/delivery-prototype.md) provides explicit admission outcomes,
+The Preview [delivery ledger](design/delivery-prototype.md) provides explicit admission outcomes,
 claim tokens and index repair in a separate versioned namespace. Existing queues still use the legacy
 protocol; this is not a production cutover or an enterprise-v1 release declaration.
 

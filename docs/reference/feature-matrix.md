@@ -17,7 +17,7 @@ Core and Pro are one MIT-licensed shard: `require "joobq"` loads Core, `require 
 | Dead letters and redrive | yes | yes | list, redrive, purge, export (CSV, JSON) |
 | Delayed jobs (`delay`) | yes | yes | |
 | Interval and cron loops in one process | yes | yes | |
-| YAML `schedulers:` that fire | yes (`forge` enqueues the job; one process per tick) | no | yes, for job classes built into JoobQUI |
+| YAML `schedulers:` that fire | yes (`forge` enqueues the job; one process per tick) | yes | yes, for job classes built into JoobQUI |
 | Per-queue throttle, in one process | yes | yes | |
 | Job expiry (`expires`) | yes | yes | |
 | Cross-process rate limit (`RateLimiter`) | | yes | |
@@ -34,13 +34,13 @@ Core and Pro are one MIT-licensed shard: `require "joobq"` loads Core, `require 
 | Workflows with steps, `parallel`, `after:` | | yes | runs, history, graph |
 | Signals, queries, updates, timers, child workflows | | yes | signal, query, send updates |
 | Sagas (compensation newest first), cancel and terminate | | yes | cancel, terminate, retry a step |
-| Cancellation scopes, continue-as-new | | yes | cancel one scope |
+| Cancellation scopes, continue-as-new | | Preview | cancel one scope |
 | Workflow schedules (overlap, catch-up, time zone) | | yes | create, trigger, backfill |
 | Worker build ids | | yes | promote, retire, re-pin |
 | Typed workflow DSL | | Preview | |
 | Dynamic fan-out (`for_each`) | | Roadmap | |
 | Workflow and activity rate limits | | Roadmap | |
-| Multi-tenancy (namespaces) | | Roadmap | |
+| Multi-tenancy (namespaces) | | yes (`Store.new(redis, namespace:)`; the event stream and its channel, the archive and Core's keys are shared by every namespace) | |
 
 ## Operations and security
 
@@ -48,7 +48,7 @@ Core and Pro are one MIT-licensed shard: `require "joobq"` loads Core, `require 
 | --- | --- | --- | --- |
 | HTTP management API | `/joobq/*`, bearer tokens, off by default | adds `/joobq/metrics`, `/joobq/percentiles`, `/joobq/alerts` | `/api/v1`, described at `/api/v1/openapi.json` |
 | Run-time histogram | in Redis (`joobq:v1:stats:latency`) | percentiles in process | charts; `joobqui_job_duration_seconds` |
-| Prometheus endpoint | no | no (Roadmap) | `/metrics` |
+| Prometheus endpoint | no | no (`JoobQPro::Prometheus.render` returns the text; serving it is yours, a route is Roadmap) | `/metrics` |
 | Alert rules | | yes (log handler; webhook handler only logs) | rules, acknowledgement |
 | Alert channels: email, Slack, PagerDuty, webhook | | | yes (webhook HMAC-signed when it has a secret) |
 | Roles, API tokens, audit log | three API token roles | | viewer, operator, admin; audit log |

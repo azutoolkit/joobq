@@ -37,7 +37,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 # What CI covers is what docs/reference/compatibility.md, README.md and CLAUDE.md claim (.github/scripts/test_ci_matrix.py
-# fails when they disagree). Redis: 6.2 (the floor: LMOVE/BLMOVE), 7.4 and 8.0, on Crystal 1.22.1 (the CI image). Crystal:
+# fails when they disagree). Redis: 6.2 (the floor: LMOVE/BLMOVE), 7.4 and 8.0, on Crystal 1.22.3 (the CI image). Crystal:
 # 1.22.0 (the floor, shard.yml; gates the release) and `latest` (reported, not gating) on Redis 8.0. Not tested: glibc, ARM, macOS, Crystal nightly, Redis Cluster.
 env:
   REDIS_VERSION: "8.0.6" # the newest Redis; the examples job and the format check run on it
@@ -92,7 +92,7 @@ jobs:
           push: true
           tags: ghcr.io/azutoolkit/joobq-ci:${{ needs.changes.outputs.image_tag }}
 
-  # One runtime worker per leg. Crystal 1.22.1 (the CI image) against the Redis floor, a 7.x and the newest, each once
+  # One runtime worker per leg. Crystal 1.22.3 (the CI image) against the Redis floor, a 7.x and the newest, each once
   # per connection style where it matters: the two runs of this workflow on 8.0.6, the floor on both too (the oldest
   # server is the one the connection code is most likely to meet a difference on), 7.4 on the legacy one.
   specs:
@@ -114,7 +114,7 @@ jobs:
           - {redis: "6.2.24", connection: legacy}
           - {redis: "6.2.24", connection: url}
     container:
-      image: ghcr.io/azutoolkit/joobq-ci:${{ needs.changes.outputs.image_tag }} # .github/ci-image: Crystal 1.22.1 on Alpine
+      image: ghcr.io/azutoolkit/joobq-ci:${{ needs.changes.outputs.image_tag }} # .github/ci-image: Crystal 1.22.3 on Alpine
       credentials:
         username: ${{ github.actor }}
         password: ${{ github.token }}
@@ -151,7 +151,7 @@ jobs:
         run: python3 scripts/run_integration.py --url crystal spec spec/pro/workflows/dsl -Dpreview_mt
 
   # The Crystal range: the declared floor (shard.yml `crystal: ">= 1.22.0"`) and the newest release, on the official
-  # Alpine images (the CI image is pinned to 1.22.1), against the newest Redis. Only the floor gates the release:
+  # Alpine images (the CI image is pinned to 1.22.3), against the newest Redis. Only the floor gates the release:
   # `latest` floats, so a new Crystal release, a mirror failure or a Docker Hub limit must not stop every release
   # (nor make the run a failed baseline for changed_paths.py). A red `latest` leg is reported (the leg and its
   # annotation show red, the run stays green): read it. Not formatted here: the formatter is checked once, by the
@@ -197,7 +197,7 @@ jobs:
       - run: python3 -m unittest discover -s scripts -p 'test_check_docs.py'
       - uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.22.1
+          crystal: 1.22.3
       - name: The docs pin the version in shard.yml
         run: crystal run scripts/check_versions.cr
       - run: shards install

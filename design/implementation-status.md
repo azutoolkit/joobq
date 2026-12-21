@@ -25,7 +25,7 @@ pre-v1. Implementation and bounded test evidence do not certify the complete
 - Quiescent migration with verification and explicit activation; namespace
   export/digest/restore with original-source preservation and resume checks.
 - Owned Redis/TLS harness, process-death and signal probes, completion-counting
-  load benchmark, pinned Redis 7.4/8.0 CI matrix.
+  load benchmark, pinned Redis 6.2/7.4/8.0 CI matrix.
 
 Read [API and operations instructions](durable-runtime-guide.md), particularly
 legacy compatibility, capacity and backup limitations. Pro's public batch and

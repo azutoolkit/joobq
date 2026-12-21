@@ -3,7 +3,7 @@ require "json"
 module JoobQ
   # Codes are permanent: never renumber a code, never reuse a retired one, never change what a code means. Add new
   # codes at the end of their range. Every code has an entry on one documentation page (`BASE_URL`), under the anchor
-  # of its code in lower case.
+  # of its code (`#JQ-101`).
   #
   # Ranges: JQ-1xx configuration, JQ-2xx Redis and storage, JQ-3xx jobs and queues, JQ-4xx payload encryption,
   # JQ-5xx management API.
@@ -21,10 +21,10 @@ module JoobQ
     getter url : String
 
     def initialize(@code : String, @title : String, @summary : String, @fix : String)
-      @url = "#{BASE_URL}##{@code.downcase}"
+      @url = "#{BASE_URL}##{@code}"
     end
 
-    # What a coded message ends with: ` [JQ-101] https://azutoolkit.org/docs/joobqui/reference/error-codes#jq-101`.
+    # What a coded message ends with: ` [JQ-101] https://azutoolkit.org/docs/joobqui/reference/error-codes#JQ-101`.
     def suffix : String
       " [#{code}] #{url}"
     end

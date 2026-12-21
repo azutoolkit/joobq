@@ -34,5 +34,5 @@ in the [changelog](CHANGELOG.md); the [compatibility and support policy](docs/re
 version number promises and how long a deprecated member stays. Please check a report against the latest release and the `master` branch before
 sending it.
 
-JoobQUI, the console built on JoobQ, and its hosted portal are covered by their own
-[Acceptable Use Policy](https://www.joobq.io/acceptable-use).
+JoobQUI, the console built on JoobQ, has its own
+[security policy](https://github.com/azutoolkit/joobqui/blob/master/SECURITY.md).

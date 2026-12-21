@@ -31,7 +31,7 @@ JoobQ **0.8.0** carries the breaking changes listed under *0.8.0* in the changel
 | --- | --- |
 | JoobQ | Crystal `>= 1.22.0` (`shard.yml`); shards `redis` (stefanwille/crystal-redis) and `cron_parser`; Redis 6.2 or newer (FIFO claims use `BLMOVE`/`LMOVE`) |
 | JoobQ Pro | What JoobQ requires; nothing else to install and no licence key |
-| JoobQUI self-hosted | PostgreSQL and Redis; a licence, except with `JOOBQUI_LICENSE_DEV_BYPASS` in development |
+| JoobQUI self-hosted | PostgreSQL and Redis |
 | Redis | One server or a managed equivalent; not Redis Cluster |
 | Opt-in Delivery runtime | Redis with `appendonly yes`, `appendfsync always`, `maxmemory-policy noeviction` (checked at start) |
 

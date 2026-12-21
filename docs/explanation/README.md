@@ -27,9 +27,9 @@ Explanation pages give the background behind the tasks: the model, the trade-off
 * [Workflows and sagas](durable-workflows.md) · Pro
 * [Batches and unique jobs](distributed-coordination.md) · Pro · Preview
 * [Delivery](delivery.md) · Core · Preview
-* [Polyglot SDKs and the gateway](https://joobq-website.onrender.com/docs/explanation/how-workers-run-your-code) · JoobQUI
+* [Polyglot SDKs and the gateway](https://azutoolkit.org/docs/joobqui/workers/) · JoobQUI
 
 ## Production Ops
 
 * [Live observability and metrics](metrics-and-observability.md) · Core · Pro · JoobQUI
-* [Security model](https://joobq-website.onrender.com/docs/explanation/security-audit-and-redaction) · Core · JoobQUI
+* [Security model](https://azutoolkit.org/docs/joobqui/evaluate/security) · Core · JoobQUI

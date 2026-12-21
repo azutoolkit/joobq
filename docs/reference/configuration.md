@@ -71,7 +71,7 @@ Searched in order: `./joobq.yml`, `./config/joobq.yml`, `./config/joobq.yaml`, `
 | `JOOBQ_PRO_BUILD_ID` | none | Build id of a Pro workflow worker |
 | `CRYSTAL_WORKERS` | Crystal's | Crystal runtime threads (multithreaded builds); JoobQ does not read it |
 
-JoobQUI's own variables are in [Configuration and environment variables](https://joobq-website.onrender.com/docs/reference/configuration-and-env-vars).
+JoobQUI's own variables are in [Configuration and environment variables](https://azutoolkit.org/docs/joobqui/reference/configuration).
 
 ## Redis keys
 

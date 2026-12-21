@@ -2,14 +2,15 @@ require "json"
 
 module JoobQ
   # Codes are permanent: never renumber a code, never reuse a retired one, never change what a code means. Add new
-  # codes at the end of their range. A website builds one page per code from `ErrorCodes.to_json`.
+  # codes at the end of their range. Every code has an entry on one documentation page (`BASE_URL`), under the anchor
+  # of its code in lower case.
   #
   # Ranges: JQ-1xx configuration, JQ-2xx Redis and storage, JQ-3xx jobs and queues, JQ-4xx payload encryption,
   # JQ-5xx management API.
   struct ErrorCode
     include JSON::Serializable
 
-    BASE_URL = "https://joobq.io/errors/"
+    BASE_URL = "https://azutoolkit.org/docs/joobqui/reference/error-codes"
 
     getter code : String
     getter title : String
@@ -20,10 +21,10 @@ module JoobQ
     getter url : String
 
     def initialize(@code : String, @title : String, @summary : String, @fix : String)
-      @url = "#{BASE_URL}#{@code}"
+      @url = "#{BASE_URL}##{@code.downcase}"
     end
 
-    # What a coded message ends with: ` [JQ-101] https://joobq.io/errors/JQ-101`.
+    # What a coded message ends with: ` [JQ-101] https://azutoolkit.org/docs/joobqui/reference/error-codes#jq-101`.
     def suffix : String
       " [#{code}] #{url}"
     end
@@ -107,7 +108,7 @@ module JoobQ
   end
 
   # Gives an exception class a diagnostic code: `joobq_error_code "JQ-101"` in the class body. The message then ends
-  # with ` [JQ-101] https://joobq.io/errors/JQ-101` exactly once; a subclass inherits the code unless it declares
+  # with ` [JQ-101] <BASE_URL>#jq-101` exactly once; a subclass inherits the code unless it declares
   # its own. Constructors are untouched. The hooks are named `joobq_error_code` (not `error_code`) so that a user's
   # subclass of `NonRetryableError` can keep an `error_code` of its own.
   module Coded

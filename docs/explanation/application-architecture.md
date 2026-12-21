@@ -105,5 +105,5 @@ JoobQUI instances elect a leader per role with a Redis lease (`joobqui:lease:ale
 ## Next steps
 
 - [Deploy workers](../how-to/deploy-workers.md): run the worker process under a supervisor.
-- [Polyglot SDKs and the gateway](https://joobq-website.onrender.com/docs/explanation/how-workers-run-your-code): how SDK workers reach JoobQUI.
-- [Deploy self-hosted JoobQUI](https://joobq-website.onrender.com/docs/how-to/deploy-licensed-self-hosted).
+- [Polyglot SDKs and the gateway](https://azutoolkit.org/docs/joobqui/workers/): how SDK workers reach JoobQUI.
+- [Deploy self-hosted JoobQUI](https://azutoolkit.org/docs/joobqui/operate/deploy/).

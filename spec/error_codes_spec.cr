@@ -28,14 +28,14 @@ private def code_of(error : Exception) : JoobQ::ErrorCode
 end
 
 private def suffix(code : String) : String
-  " [#{code}] https://joobq.io/errors/#{code}"
+  " [#{code}] https://azutoolkit.org/docs/joobqui/reference/error-codes##{code.downcase}"
 end
 
 private def ends_once(message : String?, code : String) : Nil
   message = message.to_s
   message.should end_with(suffix(code))
   message.scan("[#{code}]").size.should eq(1)
-  message.scan("https://joobq.io/errors/#{code}").size.should eq(1)
+  message.scan("https://azutoolkit.org/docs/joobqui/reference/error-codes##{code.downcase}").size.should eq(1)
 end
 
 # `joobq_error_code "JQ-n"` declarations and `ErrorCodes["JQ-n"]` raise sites in src, outside the catalog itself.
@@ -57,7 +57,7 @@ describe JoobQ::ErrorCodes do
     codes.uniq.size.should eq(codes.size)
     JoobQ::ErrorCodes.all.each do |entry|
       entry.code.should match(/\AJQ-[1-5]\d\d\z/)
-      entry.url.should eq("https://joobq.io/errors/#{entry.code}")
+      entry.url.should eq("https://azutoolkit.org/docs/joobqui/reference/error-codes##{entry.code.downcase}")
       entry.title.should_not be_empty
       entry.summary.should_not be_empty
       entry.fix.should_not be_empty

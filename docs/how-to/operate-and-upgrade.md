@@ -58,5 +58,5 @@ Workers with build ids still take compensations from the shared activity queue, 
 
 ## See also
 
-- [Roll out worker builds](https://joobq-website.onrender.com/docs/how-to/zero-downtime-worker-builds): the console's build pages.
+- [Roll out worker builds](https://azutoolkit.org/docs/joobqui/workers/deploy): the console's build pages.
 - [Reliability and recovery](../explanation/reliability-and-recovery.md)

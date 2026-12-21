@@ -64,11 +64,11 @@ Pro needs no licence key. Until 0.8 it was the separate `joobq_pro` shard and di
 The full, row-by-row list is the [feature matrix](../reference/compatibility.md).
 
 {% hint style="info" %}
-**JoobQUI** is sold as self-hosted software that you run next to your Redis and PostgreSQL. The JoobQ portal (app.joobq.io) is where you buy the licence and get the licence token you set as `JOOBQUI_LICENSE`: see [Get a licence and connect your deployment](../how-to/README.md#production-ops).
+**JoobQUI** is free, MIT-licensed, self-hosted software that you run next to your Redis and PostgreSQL. It needs no licence: see the [JoobQUI documentation](https://azutoolkit.org/docs/joobqui/).
 {% endhint %}
 
 ## Next steps
 
 - [Why JoobQ](why-joobq.md): what each layer is good at.
 - [Add Pro to an existing application](../how-to/add-pro.md).
-- [Deploy self-hosted JoobQUI](https://joobq-website.onrender.com/docs/how-to/deploy-licensed-self-hosted).
+- [Deploy self-hosted JoobQUI](https://azutoolkit.org/docs/joobqui/operate/deploy/).

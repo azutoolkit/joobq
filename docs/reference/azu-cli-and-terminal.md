@@ -38,4 +38,4 @@ Mutating commands (`jobs:pause`, `jobs:resume`, `jobs:retry`, `jobs:clear`) take
 ## See also
 
 - [Use JoobQ in an Azu application](../how-to/use-joobq-in-azu.md)
-- [CLI commands and host binaries](https://joobq-website.onrender.com/docs/reference/cli-commands): the JoobQUI binary's tasks.
+- [CLI commands and host binaries](https://azutoolkit.org/docs/joobqui/reference/cli): the JoobQUI binary's tasks.

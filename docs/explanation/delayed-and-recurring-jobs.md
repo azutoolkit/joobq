@@ -98,4 +98,4 @@ Every failure was only logged. To keep retries, make the recurring callback enqu
 
 - [Schedule jobs](../how-to/schedule-jobs.md): delayed and recurring jobs, step by step.
 - [Workflows and sagas](durable-workflows.md): what a workflow schedule starts.
-- [Automate schedules and alerts](https://joobq-website.onrender.com/docs/tutorials/03-schedules-and-alerts): the console tutorial.
+- [Automate schedules and alerts](https://azutoolkit.org/docs/joobqui/develop/schedules): the console tutorial.

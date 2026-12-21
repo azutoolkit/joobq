@@ -37,12 +37,12 @@ Each guide reaches one goal: prerequisites, steps and a check that it worked. Th
 * [Compensate with a saga](sagas-and-compensation.md) · Pro
 * [Test workflows](test-workflows.md) · Pro
 * [Migrate to the workflow DSL](migrate-to-the-workflow-dsl.md) · Pro · Preview
-* [Operate workflows in production](https://joobq-website.onrender.com/docs/how-to/operate-workflows-in-production) · Pro · JoobQUI
-* [Connect SDK workers](https://joobq-website.onrender.com/docs/how-to/connect-your-environment) · JoobQUI
+* [Operate workflows in production](https://azutoolkit.org/docs/joobqui/develop/workflows/operations) · Pro · JoobQUI
+* [Connect SDK workers](https://azutoolkit.org/docs/joobqui/quickstart) · JoobQUI
 
 ## Production Ops
 
-* [Triage, redrive and export dead letters](https://joobq-website.onrender.com/docs/how-to/triage-and-redrive-dead-letters) · JoobQUI
+* [Triage, redrive and export dead letters](https://azutoolkit.org/docs/joobqui/develop/dead-letters) · JoobQUI
 * [Pause queues during an outage](pause-queues-during-an-outage.md) · Core · JoobQUI
 * [Deploy and scale workers](deploy-workers.md) · Core · Pro
 * [Prepare a cloud deployment](prepare-a-cloud-deployment.md) · Core · Pro
@@ -53,8 +53,7 @@ Each guide reaches one goal: prerequisites, steps and a check that it worked. Th
 * [Measure performance](measure-performance.md) · Core
 * [Troubleshoot](troubleshoot.md) · Core · Pro
 * [Secure management access](secure-management-access.md) · Core · Pro
-* [Roll out worker builds](https://joobq-website.onrender.com/docs/how-to/zero-downtime-worker-builds) · Pro · JoobQUI
-* [Configure RBAC, SSO and MFA](https://joobq-website.onrender.com/docs/how-to/configure-rbac-sso-and-mfa) · JoobQUI
-* [Seal sensitive job payloads](https://joobq-website.onrender.com/docs/how-to/seal-sensitive-job-payloads) · Core · JoobQUI
-* [Deploy self-hosted JoobQUI](https://joobq-website.onrender.com/docs/how-to/deploy-licensed-self-hosted) · JoobQUI
-* [Get a licence and connect your deployment](https://joobq-website.onrender.com/docs/how-to/get-a-licence-and-connect) · JoobQUI
+* [Roll out worker builds](https://azutoolkit.org/docs/joobqui/workers/deploy) · Pro · JoobQUI
+* [Configure RBAC, SSO and MFA](https://azutoolkit.org/docs/joobqui/operate/access) · JoobQUI
+* [Seal sensitive job payloads](https://azutoolkit.org/docs/joobqui/develop/encryption) · Core · JoobQUI
+* [Deploy self-hosted JoobQUI](https://azutoolkit.org/docs/joobqui/operate/deploy/) · JoobQUI

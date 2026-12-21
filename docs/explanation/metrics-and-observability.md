@@ -75,5 +75,5 @@ Pro's `WebhookAlertHandler` only logs that it would send a webhook. For alert no
 ## Next steps
 
 - [Measure performance](../how-to/measure-performance.md): measure your own workload.
-- [Security model](https://joobq-website.onrender.com/docs/explanation/security-audit-and-redaction): who can read `/metrics` and the stream.
-- [HTTP API, WebSockets, metrics and webhooks](https://joobq-website.onrender.com/docs/reference/api-and-webhooks): every route.
+- [Security model](https://azutoolkit.org/docs/joobqui/evaluate/security): who can read `/metrics` and the stream.
+- [HTTP API, WebSockets, metrics and webhooks](https://azutoolkit.org/docs/joobqui/reference/rest-api): every route.

@@ -23,7 +23,7 @@ JoobQ **0.8.0** carries the breaking changes listed under *0.8.0* in the changel
 
 ## Supported versions
 
-**Only the latest release is supported**, and it is the only one that receives fixes, security fixes included. Fixes ship in new releases only: there are no patches for older ones, no back-ports and no long-term-support line. The [changelog](https://github.com/azutoolkit/joobq/blob/master/CHANGELOG.md) lists every release. Pin a release tag in production and move to the newest one when it ships. JoobQUI follows the same rule ([Supported versions](https://github.com/azutoolkit/joobqui/blob/master/docs/site/operate/upgrading.md)).
+**Only the latest release is supported**, and it is the only one that receives fixes, security fixes included. Fixes ship in new releases only: there are no patches for older ones, no back-ports and no long-term-support line. The [changelog](https://github.com/azutoolkit/joobq/blob/master/CHANGELOG.md) lists every release. Pin a release tag in production and move to the newest one when it ships. JoobQUI follows the same rule ([Supported versions](https://github.com/azutoolkit/joobqui/blob/master/docs/operate/upgrading.md)).
 
 ## Requirements
 

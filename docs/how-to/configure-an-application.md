@@ -21,7 +21,7 @@ src/
   enqueue_order.cr           # Requires initializer; admits work
   worker.cr                  # Requires initializer; starts workers
 ```
-   In an Azu application, `azu generate joobq` (Azu CLI 0.1.62) creates this layout ([Use JoobQ in an Azu application](use-joobq-in-azu.md)).
+   In an Azu application, `azu generate joobq` (Azu CLI 0.1.79) creates this layout ([Use JoobQ in an Azu application](use-joobq-in-azu.md)).
 2. Keep `JoobQ.forge`, recurring schedules and Pro workers out of that initializer; start them in the worker entry point only.
 3. Set Redis before boot; a non-empty `REDIS_URL` takes precedence over `REDIS_HOST`/`REDIS_PORT`/`REDIS_PASS`:
 

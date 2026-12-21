@@ -1,12 +1,12 @@
 ---
-description: The JoobQ commands of Azu CLI 0.1.62 and their options, as `azu <command> --help` prints them, and the keys of the terminal dashboard.
+description: The JoobQ commands of Azu CLI 0.1.79 and their options, as `azu <command> --help` prints them, and the keys of the terminal dashboard.
 ---
 
 # Azu CLI and terminal dashboard
 
 *Reference · Core · Pro*
 
-JoobQ itself ships no command-line tool. These commands come from Azu CLI 0.1.62 and run inside an Azu application. Every `jobs:*` command also takes `--redis URL`, `--boot FILE`, `-e`/`--env NAME`, `-v`/`--verbose` and `-h`/`--help` (`jobs:ui` uses `-h` for `--host`, so its help is `--help` only).
+JoobQ itself ships no command-line tool. These commands come from Azu CLI 0.1.79 and run inside an Azu application. Every `jobs:*` command also takes `--redis URL`, `--boot FILE`, `-e`/`--env NAME`, `-v`/`--verbose` and `-h`/`--help` (`jobs:ui` uses `-h` for `--host`, so its help is `--help` only).
 
 | Command | Description | Options |
 | --- | --- | --- |

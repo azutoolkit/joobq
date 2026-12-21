@@ -9,7 +9,7 @@ description: Stop workers from taking new jobs from a queue while a dependency i
 ## Prerequisites
 
 - The queue's name, for example `emails` while your mail provider is down.
-- One of: an operator role in JoobQUI, an operator API token for JoobQUI's `/api/v1`, or an Azu application with Azu CLI 0.1.62.
+- One of: an operator role in JoobQUI, an operator API token for JoobQUI's `/api/v1`, or an Azu application with Azu CLI 0.1.79.
 
 ## Steps
 

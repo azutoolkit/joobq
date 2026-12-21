@@ -15,7 +15,7 @@ Every page of these docs describes the versions below. A page that says somethin
 | JoobQ (Core) | 0.9.0, tag `v0.9.0` | `joobq/shard.yml` |
 | JoobQ Pro | the same release: part of the `joobq` shard from 0.9.0 (`require "joobq/pro"`) | `joobq/shard.yml` |
 | JoobQUI | `master` of `azutoolkit/joobqui` | |
-| Azu CLI | 0.1.62, tag `v0.1.62` | `azu_cli/shard.yml` |
+| Azu CLI | 0.1.79, tag `v0.1.79` | `azu_cli/shard.yml` |
 
 `scripts/check_docs.py` fails when the JoobQ (Core) row differs from `version:` in `shard.yml`, so a release that does not update this page does not pass the docs check. JoobQUI's and Azu CLI's rows are never checked.
 

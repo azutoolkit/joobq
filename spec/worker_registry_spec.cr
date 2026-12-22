@@ -58,5 +58,20 @@ module JoobQ
       eventually { WorkerRegistry.all(redis.call).map(&.id).includes?("host-d:4") }.should be_true
       registry.stop
     end
+
+    it "knows which registries of this process run, and stops them all" do
+      registry = WorkerRegistry.new(store.call, id: "host-e:5")
+      WorkerRegistry.running.should be_empty
+      registry.start
+      registry.start
+
+      WorkerRegistry.running.should eq([registry])
+      eventually { WorkerRegistry.all(redis.call).map(&.id).includes?("host-e:5") }.should be_true
+
+      WorkerRegistry.stop_all
+
+      WorkerRegistry.running.should be_empty
+      WorkerRegistry.all(redis.call).map(&.id).should_not contain("host-e:5")
+    end
   end
 end

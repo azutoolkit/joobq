@@ -62,7 +62,7 @@ description: The public Crystal API of JoobQ Core (the frozen members are listed
 
 | Class | Use |
 | --- | --- |
-| `JoobQ::WorkerRegistry.new.start` | Heartbeat every 10 s to `joobq:v1:worker:<id>` (TTL 30 s), indexed in `joobq:v1:workers` |
+| `JoobQ::WorkerRegistry.new.start` | Started by `forge` unless one runs already. Heartbeat every 10 s to `joobq:v1:worker:<id>` (TTL 30 s), indexed in `joobq:v1:workers` |
 | `JoobQ::Events.subscribe(JoobQ::RedisEventSink.new)` | Writes this process's lifecycle events to `joobq:v1:events` and publishes them on `joobq:v1:events:live` |
 | `JoobQ::JSONLogFormatter` | `Log::Formatter` for NDJSON log records |
 | `JoobQ::ManagementPolicy.from_env` | Reads `JOOBQ_API_READER_TOKEN`, `JOOBQ_API_OPERATOR_TOKEN`, `JOOBQ_API_ADMIN_TOKEN` |

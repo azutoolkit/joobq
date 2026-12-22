@@ -73,6 +73,11 @@ def exit_of(process : Process, within : Time::Span) : Process::Status
   end
 end
 
+# The ids of the listed workers that serve *queue*.
+def workers_of(queue : String, redis) : Array(String)
+  JoobQ::WorkerRegistry.all(redis).select(&.queues.includes?(queue)).map(&.id)
+end
+
 def wait_for_files(dir : String, prefix : String, count : Int32) : Nil
   eventually(15.seconds) { Dir.glob(File.join(dir, "#{prefix}*")).size >= count }.should be_true
 end
@@ -576,6 +581,33 @@ module JoobQ
 
           redis.llen(JoobQ::Keys.queue(queue)).should eq(1)
           JoobQ.processing_depth(redis, queue).should eq(0)
+        end
+      end
+
+      it "forge lists the process as a worker, and a shutdown takes it off the list before the jobs are drained" do
+        with_probe("stuck", {"PROBE_JOBS" => "1", "PROBE_TIMEOUT" => "4"}) do |process, queue, _, redis|
+          id = "#{System.hostname}:#{process.pid}"
+          eventually(15.seconds) { workers_of(queue, redis) == [id] }.should be_true
+
+          process.signal(Signal::TERM)
+
+          eventually(2.seconds) { workers_of(queue, redis).empty? }.should be_true
+          process.terminated?.should be_false # still waiting for the stuck job
+          exit_of(process, 15.seconds).exit_code.should eq(EXIT_ABANDONED)
+          workers_of(queue, redis).should be_empty
+        end
+      end
+
+      it "forge keeps the registry the application started, and lists the process once" do
+        own = "own-#{Random::Secure.hex(4)}"
+        with_probe("stuck", {"PROBE_JOBS" => "1", "PROBE_TIMEOUT" => "1", "PROBE_REGISTRY" => own}) do |process, queue, dir, redis|
+          eventually(15.seconds) { workers_of(queue, redis) == [own] }.should be_true
+          sleep 500.milliseconds # `forge` would have added its own by now
+          workers_of(queue, redis).should eq([own])
+
+          process.signal(Signal::TERM)
+          exit_of(process, 15.seconds)
+          workers_of(queue, redis).should be_empty
         end
       end
 

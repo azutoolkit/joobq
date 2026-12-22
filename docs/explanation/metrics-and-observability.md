@@ -6,7 +6,7 @@ description: Which signals Core, Pro and JoobQUI record, where each one lives, a
 
 *Explanation · Core · Pro · JoobQUI*
 
-Core records what happens in Redis: a latency histogram and counters always, and lifecycle events and worker heartbeats once your worker process turns them on. Pro adds in-process metrics, percentiles and alerts, and JoobQUI turns the Redis data into a live console and a Prometheus `/metrics` endpoint.
+Core records what happens in Redis: a latency histogram and counters always, worker heartbeats from every process that runs `forge`, and lifecycle events once your process turns them on. Pro adds in-process metrics, percentiles and alerts, and JoobQUI turns the Redis data into a live console and a Prometheus `/metrics` endpoint.
 
 ## When to use it
 
@@ -28,7 +28,7 @@ flowchart LR
   P[Pro metrics middleware] --> J[/joobq/metrics, /joobq/percentiles JSON/]
 ```
 
-Core emits lifecycle events (`job.enqueued`, `job.started`, `job.completed`, `job.retrying`, `job.dead`, `queue.paused`, ...); with `JoobQ::Events.subscribe(JoobQ::RedisEventSink.new)` in a process, its events go to a capped Redis stream and a live channel. Heartbeats need `JoobQ::WorkerRegistry.new.start` in the worker process; `forge` starts neither. Neither Core nor Pro serves Prometheus over HTTP; JoobQUI does, from what Core stores in Redis. Pro's metrics middleware adds JSON routes to Core's management API.
+Core emits lifecycle events (`job.enqueued`, `job.started`, `job.completed`, `job.retrying`, `job.dead`, `queue.paused`, ...); with `JoobQ::Events.subscribe(JoobQ::RedisEventSink.new)` in a process, its events go to a capped Redis stream and a live channel. `forge` does not subscribe that sink for you. It does start the worker heartbeat (after 0.9.0; before that, call `JoobQ::WorkerRegistry.new.start` yourself). Neither Core nor Pro serves Prometheus over HTTP; JoobQUI does, from what Core stores in Redis. Pro's metrics middleware adds JSON routes to Core's management API.
 
 ## Example
 

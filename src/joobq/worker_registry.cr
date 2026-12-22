@@ -29,6 +29,9 @@ module JoobQ
 
   # Publishes this process as a worker: a heartbeat refreshes a TTL'd hash and
   # an index entry, so crashed processes disappear on their own.
+  #
+  # `JoobQ.forge` starts one when the application has not started its own (with an id of its choice, say), and
+  # `JoobQ.shutdown` stops every one that runs.
   class WorkerRegistry
     Log      = ::Log.for("WORKER_REGISTRY")
     PREFIX   = "#{Keys::PREFIX}:worker:"
@@ -36,7 +39,24 @@ module JoobQ
     INTERVAL = 10.seconds
     TTL      = 30.seconds
 
+    @@running = [] of WorkerRegistry
+    @@running_lock = Sync::Mutex.new
+
     getter id : String
+
+    # The registries of this process between `start` and `stop`.
+    def self.running : Array(WorkerRegistry)
+      @@running_lock.synchronize { @@running.dup }
+    end
+
+    # Stops every running registry, also when one of them cannot reach Redis (its entry then lapses by itself).
+    def self.stop_all : Nil
+      running.each do |registry|
+        registry.stop
+      rescue ex
+        Log.warn &.emit("Could not remove the worker entry", worker: registry.id, error: ex.message)
+      end
+    end
 
     @heartbeat = BackgroundLoop.new("worker_registry")
     @started_at = Time.utc.to_unix_ms
@@ -50,6 +70,7 @@ module JoobQ
     end
 
     def start : Nil
+      @@running_lock.synchronize { @@running << self unless @@running.includes?(self) }
       @heartbeat.start do
         beat
         follow_desired_concurrency
@@ -59,6 +80,7 @@ module JoobQ
     end
 
     def stop : Nil
+      @@running_lock.synchronize { @@running.delete(self) }
       @heartbeat.stop
       Latency.stop
       @redis.pipelined do |pipe|
@@ -119,8 +141,8 @@ module JoobQ
         id: @id, host: System.hostname, pid: Process.pid.to_i64, version: VERSION,
         started_at: @started_at, status: status,
         queues: JoobQ.queues.keys,
-        concurrency: queues.sum(&.total_workers),
-        fibers_active: queues.sum(&.running_workers),
+        concurrency: queues.sum(0, &.total_workers),
+        fibers_active: queues.sum(0, &.running_workers),
         rss_kb: rss_kb, cpu_pct: cpu_pct, last_heartbeat: now)
     end
 

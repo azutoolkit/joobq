@@ -2,10 +2,12 @@
 
 ## Unreleased
 
+## 0.9.1
+
 ### Changed
 
 - **Error messages link to azutoolkit.org.** A coded message now ends with
-  ` [JQ-<n>] https://azutoolkit.org/docs/joobqui/reference/error-codes#jq-<n>` (one reference page with an entry per
+  ` [JQ-<n>] https://azutoolkit.org/docs/joobqui/reference/error-codes#JQ-<n>` (one reference page with an entry per
   code) instead of `https://joobq.io/errors/JQ-<n>`; `JoobQ::ErrorCode#url` and `ErrorCodes.to_json` carry the new
   address. The codes and the text before the suffix are unchanged. Code that matches the old address in a message
   must be updated.

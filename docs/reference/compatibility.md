@@ -12,7 +12,7 @@ Every page of these docs describes the versions below. A page that says somethin
 
 | Component | Version | Source |
 | --- | --- | --- |
-| JoobQ (Core) | 0.9.0, tag `v0.9.0` | `joobq/shard.yml` |
+| JoobQ (Core) | 0.9.1, tag `v0.9.1` | `joobq/shard.yml` |
 | JoobQ Pro | the same release: part of the `joobq` shard from 0.9.0 (`require "joobq/pro"`) | `joobq/shard.yml` |
 | JoobQUI | `master` of `azutoolkit/joobqui` | |
 | Azu CLI | 0.1.79, tag `v0.1.79` | `azu_cli/shard.yml` |

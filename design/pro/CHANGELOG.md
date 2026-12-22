@@ -8,7 +8,10 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.5.0] to [0.8.0]
+
+Everything after 0.4.2. The `joobq_pro` releases 0.5.0, 0.6.0, 0.7.2 and 0.8.0 were not given a heading each, and
+nothing here is unreleased: all of it ships in JoobQ 0.9.0 (see the [main changelog](../../CHANGELOG.md)).
 
 ### Added
 
@@ -18,7 +21,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   attribute registry take the namespace from their store. The default namespace (no name, or `"default"`) keeps
   `joobq_pro:wf:`, so nothing is migrated; a named one uses `joobq_pro:ns:<name>:wf:`. Retention (`retire`) and attribute
   search now use the store's prefix instead of `Store::PREFIX`. `Client#store` is public, and `Schedules.new(store,
-  client)` raises `ArgumentError` for a client of another store. See the README, "Namespaces".
+  client)` raises `ArgumentError` for a client of another store. See the comments of
+  `src/pro/workflows/namespace.cr` and `store.cr` (the `joobq_pro` README's "Namespaces" section was not carried over).
 - Namespaces, workers: a `Worker`, `Reconciler`, `Schedules` and `BuildIds` on a named store work in that namespace only.
   `Workflows::Namespace` (`Store#scope`) derives the names: `#queue` (`acme.wf_activities`), `#build_queue(set)`
   (`acme.wf_activities~<set>`), `#task_queue(name)` (`acme.wf_activities:<name>`) and `#activity_channel`
@@ -49,7 +53,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Prometheus text for `joobq_pro_workflow_decision_seconds` and `joobq_pro_schedule_to_start_seconds` (histograms),
   `joobq_pro_queue_backlog{queue}` (gauge), `joobq_pro_workflow_conflicts_total` and
   `joobq_pro_activity_retries_total` (counters). It needs a license that grants `metrics`. Counters are per process:
-  scrape every process and aggregate with `sum`; there is no scrape route. See the README, "Prometheus metrics".
+  scrape every process and aggregate with `sum`; there is no scrape route. See the comment of
+  `src/pro/metrics/prometheus.cr` (the `joobq_pro` README's "Prometheus metrics" section was not carried over).
 - A write-time history cap: `Store.new(max_history_events: 50_000)` (nil lifts it). A run whose write would pass it
   (unless the write starts or closes the run) fails with `WorkflowFailed{type: "history_limit_exceeded",
   retryable: false}`; `Client#signal` then returns false. `Client#history_limit_failures` counts capped runs.

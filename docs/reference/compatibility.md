@@ -15,7 +15,7 @@ Every page of these docs describes the versions below. A page that says somethin
 | JoobQ (Core) | 0.9.0, tag `v0.9.0` | `joobq/shard.yml` |
 | JoobQ Pro | the same release: part of the `joobq` shard from 0.9.0 (`require "joobq/pro"`) | `joobq/shard.yml` |
 | JoobQUI | `master` of `azutoolkit/joobqui` | |
-| Azu CLI | 0.1.62, tag `v0.1.62` | `azu_cli/shard.yml` |
+| Azu CLI | 0.1.79, tag `v0.1.79` | `azu_cli/shard.yml` |
 
 `scripts/check_docs.py` fails when the JoobQ (Core) row differs from `version:` in `shard.yml`, so a release that does not update this page does not pass the docs check. JoobQUI's and Azu CLI's rows are never checked.
 
@@ -43,10 +43,10 @@ Supported means the floor above; **tested** means what CI runs. Only these combi
 
 | What | Crystal | Redis |
 | --- | --- | --- |
-| Core CI (`ci.yml`), the Redis range | 1.22.1 (`crystallang/crystal:1.22.1-alpine`) | 6.2.24 (the floor), 7.4.12, 8.0.6 |
+| Core CI (`ci.yml`), the Redis range | 1.22.3 (`crystallang/crystal:1.22.3-alpine`) | 6.2.24 (the floor), 7.4.12, 8.0.6 |
 | Core CI (`ci.yml`), the Crystal range | 1.22.0 (the floor) and `latest` (`crystallang/crystal:latest-alpine`; reported, not gating the release) | 8.0.6 |
-| Documentation examples, Core (`ci.yml`) | 1.22.1 | 8.0.6 |
-| Documentation examples, Pro (`ci.yml`) | 1.22.1 | 8.0.6 |
+| Documentation examples, Core (`ci.yml`) | 1.22.3 | 8.0.6 |
+| Documentation examples, Pro (`ci.yml`) | 1.22.3 | 8.0.6 |
 
 Every Core CI row runs the whole spec suite, TLS and the Redis restart and outage smokes included. The Redis rows run with `REDIS_HOST`/`REDIS_PORT` and, on 6.2 and 8.0, also with `REDIS_URL`; Redis 7.4 is tested only without `REDIS_URL`. Redis 6.2 is the first release with `LMOVE`/`BLMOVE`, so it is the floor; CI uses its newest patch release, 6.2.24. The Crystal rows run on one Redis, so a pairing not listed (Crystal 1.22.0 with Redis 6.2, for one) is not tested.
 

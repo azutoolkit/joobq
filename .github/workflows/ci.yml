@@ -1,23 +1,24 @@
 name: CI
 
-# One workflow, started by a push to master (a merge), by hand, or nightly. The `changes` job reads the files the push changed
-# since the last successful run (.github/scripts/changed_paths.py) and only the jobs that read those files run:
+# One workflow, started by a push to master (a merge) or to a Vintage landing branch, by hand, or
+# nightly. The `changes` job reads the files the push changed since the last successful run (.github/scripts/changed_paths.py) and only the jobs that read those files run:
 #
 #   code     src/, spec/, config/, shard files, the integration scripts  ->  specs (5 Redis legs; Core and Pro) and the Crystal floor
 #                                                                           and latest (2 legs; latest is not gating), then the release
-#   book     docs/, examples/docs/, .gitbook.yaml, gitbook-docs.yaml     ->  documentation checks
+#   book     docs/, examples/docs/                                       ->  documentation checks
 #   examples examples/docs/, src/, the docs example runner               ->  documentation programs: Core's on the released
 #                                                                           graph, Pro's on this checkout
 #   image    .github/ci-image/                                           ->  rebuild the CI image first
 #
-# A push that touches none of them (README, CHANGELOG, design notes, ...) runs `changes` and stops. GitBook itself syncs
-# from master through its GitHub app; this workflow only checks that the files it reads are sound.
+# A push that touches none of them (README, CHANGELOG, design notes, ...) runs `changes` and stops. The docs portal
+# (https://azutoolkit.org/docs/joobq/) builds docs/ from master; this workflow only checks that the files it reads are sound.
 #
 # The nightly run checks everything, like a manual run, so a new Crystal `latest` or a moved dependency shows up even when
 # nobody pushes. It never releases (only a push does) and never rebuilds the CI image.
 on:
   push:
-    branches: [master]
+    # vintage/landing/**: the commit Vintage would land, pushed there to be tested first. Nothing is released from it.
+    branches: [master, "vintage/landing/**"]
   schedule:
     - cron: "37 6 * * *" # nightly, 06:37 UTC
   workflow_dispatch:
@@ -37,7 +38,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
 
 # What CI covers is what docs/reference/compatibility.md, README.md and CLAUDE.md claim (.github/scripts/test_ci_matrix.py
-# fails when they disagree). Redis: 6.2 (the floor: LMOVE/BLMOVE), 7.4 and 8.0, on Crystal 1.22.1 (the CI image). Crystal:
+# fails when they disagree). Redis: 6.2 (the floor: LMOVE/BLMOVE), 7.4 and 8.0, on Crystal 1.22.3 (the CI image). Crystal:
 # 1.22.0 (the floor, shard.yml; gates the release) and `latest` (reported, not gating) on Redis 8.0. Not tested: glibc, ARM, macOS, Crystal nightly, Redis Cluster.
 env:
   REDIS_VERSION: "8.0.6" # the newest Redis; the examples job and the format check run on it
@@ -92,7 +93,7 @@ jobs:
           push: true
           tags: ghcr.io/azutoolkit/joobq-ci:${{ needs.changes.outputs.image_tag }}
 
-  # One runtime worker per leg. Crystal 1.22.1 (the CI image) against the Redis floor, a 7.x and the newest, each once
+  # One runtime worker per leg. Crystal 1.22.3 (the CI image) against the Redis floor, a 7.x and the newest, each once
   # per connection style where it matters: the two runs of this workflow on 8.0.6, the floor on both too (the oldest
   # server is the one the connection code is most likely to meet a difference on), 7.4 on the legacy one.
   specs:
@@ -114,7 +115,7 @@ jobs:
           - {redis: "6.2.24", connection: legacy}
           - {redis: "6.2.24", connection: url}
     container:
-      image: ghcr.io/azutoolkit/joobq-ci:${{ needs.changes.outputs.image_tag }} # .github/ci-image: Crystal 1.22.1 on Alpine
+      image: ghcr.io/azutoolkit/joobq-ci:${{ needs.changes.outputs.image_tag }} # .github/ci-image: Crystal 1.22.3 on Alpine
       credentials:
         username: ${{ github.actor }}
         password: ${{ github.token }}
@@ -151,7 +152,7 @@ jobs:
         run: python3 scripts/run_integration.py --url crystal spec spec/pro/workflows/dsl -Dpreview_mt
 
   # The Crystal range: the declared floor (shard.yml `crystal: ">= 1.22.0"`) and the newest release, on the official
-  # Alpine images (the CI image is pinned to 1.22.1), against the newest Redis. Only the floor gates the release:
+  # Alpine images (the CI image is pinned to 1.22.3), against the newest Redis. Only the floor gates the release:
   # `latest` floats, so a new Crystal release, a mirror failure or a Docker Hub limit must not stop every release
   # (nor make the run a failed baseline for changed_paths.py). A red `latest` leg is reported (the leg and its
   # annotation show red, the run stays green): read it. Not formatted here: the formatter is checked once, by the
@@ -197,7 +198,7 @@ jobs:
       - run: python3 -m unittest discover -s scripts -p 'test_check_docs.py'
       - uses: crystal-lang/install-crystal@v1
         with:
-          crystal: 1.22.1
+          crystal: 1.22.3
       - name: The docs pin the version in shard.yml
         run: crystal run scripts/check_versions.cr
       - run: shards install
@@ -234,6 +235,21 @@ jobs:
         run: shards install --frozen
       - name: Run the Pro documentation examples against isolated Redis
         run: python3 scripts/test_docs_examples.py --edition pro
+
+  # The one check Vintage waits for before it lands a change ("Checks that must pass" in the repository's settings).
+  # It ends last, so a change cannot land after the quick jobs have passed and before the slow ones have reported.
+  # A job the diff skipped does not hold it back.
+  ci-passed:
+    name: ci-passed
+    needs: [changes, image, specs, crystal, book, examples]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed or was skipped
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: test "$FAILED" = false
 
   # The release lifecycle checks (versioning, atomic pushes, recovery with local Git remotes) run first in this job:
   # they gate the same release without a runner of their own. Only a master push whose specs ran and passed gets here.

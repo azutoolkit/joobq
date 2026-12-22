@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check GitBook navigation, relative links, markup, and executable examples."""
+"""Check the docs navigation, relative links, markup, and executable examples."""
 import argparse
 from collections import Counter
 from pathlib import Path
@@ -43,9 +43,9 @@ def markup_errors(text):
             stack.append(PAIRS[tag])
         elif tag in PAIRS.values():
             if not stack or stack.pop() != tag:
-                errors.append(f"unbalanced GitBook tag: {tag}")
+                errors.append(f"unbalanced block tag: {tag}")
     if stack:
-        errors.append("unclosed GitBook block")
+        errors.append("unclosed block")
     for line in text.splitlines():
         if "[Screenshot:" in line and not re.fullmatch(r"\[Screenshot: [^\[\]\n]+\]", line):
             errors.append("invalid screenshot placeholder")
@@ -54,48 +54,6 @@ def markup_errors(text):
             prefix = text[:fence.start()]
             if not re.search(r"<!-- example: [a-z_/]+\.cr -->\s*$", prefix) and not ILLUSTRATIVE.search(prefix):
                 errors.append("Crystal block needs an executable example or illustrative marker")
-    return errors
-
-
-def gitbook_errors(root):
-    """The two Git Sync files: .gitbook.yaml (docs root, readme/summary, redirects) and gitbook-docs.yaml (site mapping)."""
-    errors = []
-    config = root / ".gitbook.yaml"
-    text = config.read_text() if config.exists() else ""
-    if not re.search(r"^root: \./docs/$", text, re.M):
-        errors.append(".gitbook.yaml must use ./docs/")
-    elif not all(re.search(rf"^  {key}: {value}$", text, re.M) for key, value in (("readme", "README.md"), ("summary", "SUMMARY.md"))):
-        errors.append("GitBook readme/summary configuration is missing")
-    docs = root / "docs"
-    block = re.search(r"^redirects:[ \t]*$", text, re.M)
-    redirects = text[block.end():] if block else ""
-    sources = set()
-    for line in redirects.splitlines():
-        if line and not line[0].isspace() and not line.startswith("#"):
-            break  # the next top-level key
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        entry = re.fullmatch(r"  ([\w/.-]+): ([\w/.-]+\.md)", line)
-        if not entry:
-            errors.append(f".gitbook.yaml: malformed redirect: {line.strip()}")
-            continue
-        source, target = entry.groups()
-        if source in sources:
-            errors.append(f".gitbook.yaml: duplicate redirect source: {source}")
-        sources.add(source)
-        if not (docs / target).resolve().is_relative_to(docs.resolve()) or not (docs / target).is_file():
-            errors.append(f".gitbook.yaml: redirect target missing: {source} -> {target}")
-        if (docs / f"{source}.md").is_file() or (docs / source / "README.md").is_file():
-            errors.append(f".gitbook.yaml: redirect source is a live page: {source}")
-    site = root / "gitbook-docs.yaml"
-    if not site.exists():
-        return errors + ["missing gitbook-docs.yaml"]
-    directories = [name.strip("\"'") for name in re.findall(r"^\s+directory: (\S+)\s*$", site.read_text(), re.M)]
-    for directory in directories:
-        if not (root / directory).is_dir():
-            errors.append(f"gitbook-docs.yaml: directory does not exist: {directory}")
-    if not any((root / directory).resolve() == docs.resolve() for directory in directories):
-        errors.append("gitbook-docs.yaml: no space maps ./docs/")
     return errors
 
 
@@ -162,7 +120,6 @@ def compatibility_errors(root):
 def check(root):
     docs = root / "docs"
     errors = []
-    errors += gitbook_errors(root)
     errors += compatibility_errors(root)
     errors += nodoc_errors(root)
     errors += spec_reference_errors(root)
@@ -253,7 +210,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print("PASS GitBook navigation, links, markup, and executable examples")
+    print("PASS docs navigation, links, markup, and executable examples")
     return 0
 
 

@@ -16,7 +16,7 @@ Next compare producer and worker Redis host, port, database, and TLS configurati
 
 Use `azu jobs:status --json` from the application directory. Confirm the initializer is loadable and workers are registered/alive. Very short jobs may finish between polls; inspect completion history or logs rather than expecting a permanent processing count.
 
-The released `forge` does not automatically start `WorkerRegistry`. An empty worker list is therefore possible even while jobs complete; see [release-specific notes](../reference/compatibility.md).
+`forge` in JoobQ 0.9.0 and earlier does not start `WorkerRegistry`, so the worker list can be empty while jobs complete. Update JoobQ, or call `JoobQ::WorkerRegistry.new.start` before `forge`; see [release-specific notes](../reference/compatibility.md).
 
 The legacy queue view does not automatically include Delivery receipts or Pro workflow history. Use the matching integration and [management guide](../reference/azu-cli-and-terminal.md). An unavailable provider is different from zero work.
 

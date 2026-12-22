@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Fixed
+
+- **A worker started with `JoobQ.forge` shows on JoobQUI's Workers page.** `forge` now starts the worker heartbeat
+  (`JoobQ::WorkerRegistry`), which until now ran only where the application started it, so a working process was not
+  listed. An application that starts a registry of its own before `forge` keeps that one and is listed once.
+  `JoobQ.shutdown` stops the heartbeat before the queues: a process that is draining is no longer listed.
+  With the heartbeat a forged process also follows the concurrency an operator sets for a queue from the console
+  (within 10 s, for a value set after the process started) and trims the event stream to `JOOBQ_EVENTS_MAX_BYTES`.
+
 ## 0.9.1
 
 ### Changed

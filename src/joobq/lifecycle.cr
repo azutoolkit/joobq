@@ -41,7 +41,9 @@ module JoobQ
   #
   # 1. the REST API started by `forge` (no new requests)
   # 2. every scheduler of the configuration, the delayed-job scheduler and the expired-job reaper (no new work)
-  # 3. the workers of every queue (they claim nothing more)
+  # 3. the worker heartbeat (`WorkerRegistry`: the process leaves the list of workers, and no longer follows a
+  #    concurrency set elsewhere, which could start workers again), then the workers of every queue (they claim
+  #    nothing more)
   # 4. the jobs claimed, running or finishing (cleaning up after themselves), waited for until `timeout` minus
   #    `SHUTDOWN_RESERVE` (at most half of `timeout`)
   # 5. the jobs still not finished then: each is put back at the head of its queue in one atomic step, so they run
@@ -78,6 +80,7 @@ module JoobQ
 
       step("api", deadline) { APIServer.stop }
       step("schedulers", deadline) { stop_schedulers }
+      step("worker_registry", deadline) { WorkerRegistry.stop_all }
       step("queues", deadline) { stop_queues(deadline) }
 
       reserve = {SHUTDOWN_RESERVE, timeout / 2}.min

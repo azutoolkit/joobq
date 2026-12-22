@@ -213,7 +213,10 @@ module JoobQ
     YamlConfigLoader.find_config_file
   end
 
-  # Starts the schedulers, the reaper, the queues and (when enabled) the REST API, then blocks.
+  # Starts the schedulers, the reaper, the worker heartbeat, the queues and (when enabled) the REST API, then blocks.
+  #
+  # The heartbeat (`WorkerRegistry`) lists this process on JoobQUI's Workers page and follows the concurrency set
+  # there. An application that already started a registry of its own keeps that one.
   #
   # With `trap_signals` (the default), `forge` never returns: SIGTERM, SIGINT and SIGHUP (`Process.on_terminate`
   # traps all three) run `JoobQ.shutdown` with `shutdown_timeout` and then exit the process, with status 0, or 3
@@ -241,6 +244,8 @@ module JoobQ
     # Start expired job reaper (scans queues for expired waiting/processing jobs)
     config.expired_job_reaper.start
 
+    register_worker
+
     queues.each do |key, queue|
       Log.info { "JoobQ starting #{key} queue..." }
       queue.start
@@ -261,5 +266,12 @@ module JoobQ
         sleep 100.milliseconds
       end
     end
+  end
+
+  # Only a Redis store has a place for the heartbeat.
+  private def self.register_worker : Nil
+    return unless WorkerRegistry.running.empty?
+
+    config.store.as?(RedisStore).try { |store| WorkerRegistry.new(store).start }
   end
 end

@@ -27,7 +27,7 @@ JoobQ.forge
 crystal run src/worker.cr
 ```
    In an Azu application, `azu jobs:worker` is the CLI's own entry point; run your file directly if it starts more services.
-3. To list the process on JoobQUI's Workers page, call `JoobQ::WorkerRegistry.new.start` before `forge`.
+3. The process shows on JoobQUI's Workers page within seconds: `forge` starts its heartbeat. With JoobQ 0.9.0 or earlier, call `JoobQ::WorkerRegistry.new.start` before `forge` yourself; it stays correct on later versions.
 
 ## Start Pro workflow workers
 

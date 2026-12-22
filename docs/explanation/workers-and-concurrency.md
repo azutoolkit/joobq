@@ -110,7 +110,7 @@ A job put back at shutdown runs again from the start on the next worker. Its `pe
 {% endhint %}
 
 {% hint style="info" %}
-**JoobQUI.** The Workers page shows each worker process that runs `JoobQ::WorkerRegistry.new.start`, with its heartbeat and the CPU and memory (RSS) it reports. Changing a queue's concurrency from the console stores the new count in Redis (`joobq:v1:config:<name>`).
+**JoobQUI.** The Workers page shows each worker process with a running `JoobQ::WorkerRegistry` (`forge` starts it; up to 0.9.0 the application must), with its heartbeat and the CPU and memory (RSS) it reports. Changing a queue's concurrency from the console stores the new count in Redis (`joobq:v1:config:<name>`); the heartbeat applies it in each process within 10 seconds.
 {% endhint %}
 
 ## Next steps

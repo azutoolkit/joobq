@@ -12,6 +12,8 @@ require "../../src/joobq"
 # * "redriven": like "retained", but the owner has already re-driven the copy when the signal comes.
 # * "concurrent": no jobs; three fibers call `JoobQ.shutdown` at once and `results` gets what each returned.
 #
+# With PROBE_REGISTRY the program starts a worker registry of its own, with that id, before `forge`.
+#
 # The watchdog ends the program if the spec forgot it.
 spawn do
   sleep 120.seconds
@@ -101,5 +103,6 @@ when "retained", "redriven"
 else
   (mode == "slow" ? 1 : (ENV["PROBE_JOBS"]? || "5").to_i).times { JoobQ.enqueue(ProbeJob.new) }
   JoobQ.config.queues.each_value(&.start)
+  ENV["PROBE_REGISTRY"]?.try { |id| JoobQ::WorkerRegistry.new(id: id).start }
   JoobQ.forge(shutdown_timeout: (ENV["PROBE_TIMEOUT"]? || "15").to_f.seconds)
 end

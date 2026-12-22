@@ -12,7 +12,7 @@
 # Built and pushed by the `image` job of .github/workflows/ci.yml (when this directory changes) as
 # ghcr.io/azutoolkit/joobq-ci:<TAG>. After changing this file, raise the number in TAG; ci.yml reads the tag from
 # there, so no workflow needs editing.
-FROM crystallang/crystal:1.22.1-alpine
+FROM crystallang/crystal:1.22.3-alpine
 LABEL org.opencontainers.image.source=https://github.com/azutoolkit/joobq
-LABEL org.opencontainers.image.description="JoobQ CI: Crystal 1.22.1 on Alpine with the integration tools"
+LABEL org.opencontainers.image.description="JoobQ CI: Crystal 1.22.3 on Alpine with the integration tools"
 RUN apk add --no-cache bash python3 curl git make gcc g++ musl-dev linux-headers openssl openssl-dev tar zstd

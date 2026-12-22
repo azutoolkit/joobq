@@ -91,7 +91,7 @@ Your own properties (`invoice_id`, `email`) sit next to the fields JoobQ adds. P
 | `error` | named tuple or `nil` | `nil` | The last failure, set when a run raises |
 
 {% hint style="info" %}
-**JoobQUI.** The console's job pages read this stored JSON. Argument names that look secret (`password`, `token`, `auth`, ...) are masked there, and fields declared with `encrypted_property` are sealed before they reach Redis. See [Security model](https://joobq-website.onrender.com/docs/explanation/security-audit-and-redaction).
+**JoobQUI.** The console's job pages read this stored JSON. Argument names that look secret (`password`, `token`, `auth`, ...) are masked there, and fields declared with `encrypted_property` are sealed before they reach Redis. See [Security model](https://azutoolkit.org/docs/joobqui/evaluate/security).
 {% endhint %}
 
 {% hint style="warning" %}

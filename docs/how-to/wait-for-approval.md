@@ -71,4 +71,4 @@ The program prints `Approved order 42`, and `client.query(id, "approval")` retur
 ## See also
 
 - [Workflows and sagas](../explanation/durable-workflows.md)
-- [Build a durable workflow and saga](https://joobq-website.onrender.com/docs/tutorials/02-your-first-durable-workflow)
+- [Build a durable workflow and saga](https://azutoolkit.org/docs/joobqui/develop/workflows/)

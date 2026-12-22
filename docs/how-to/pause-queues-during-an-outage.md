@@ -40,4 +40,4 @@ On a Prometheus server, alert on `joobqui_queue_paused == 1` lasting longer than
 ## See also
 
 - [Queues and priorities](../explanation/queues-and-workers.md)
-- [Triage, redrive and export dead letters](https://joobq-website.onrender.com/docs/how-to/triage-and-redrive-dead-letters): jobs that failed before you paused.
+- [Triage, redrive and export dead letters](https://azutoolkit.org/docs/joobqui/develop/dead-letters): jobs that failed before you paused.

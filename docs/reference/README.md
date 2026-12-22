@@ -9,13 +9,13 @@ Reference pages are tables that mirror the code at the versions on the [compatib
 ## Getting Started
 
 * [Compatibility](compatibility.md) · Core · Pro · JoobQUI
-* [Install the SDKs](https://joobq-website.onrender.com/docs/reference/sdk-installation) · JoobQUI
+* [Install the SDKs](https://azutoolkit.org/docs/joobqui/develop/) · JoobQUI
 * [Open Source vs Pro vs JoobQUI feature matrix](feature-matrix.md) · Core · Pro · JoobQUI
 
 ## Core
 
 * [Configuration](configuration.md) · Core · Pro
-* [Configuration and environment variables](https://joobq-website.onrender.com/docs/reference/configuration-and-env-vars) · JoobQUI
+* [Configuration and environment variables](https://azutoolkit.org/docs/joobqui/reference/configuration) · JoobQUI
 * [Core API](core-api.md) · Core
 * [Public API](public-api.md) · Core
 * [Error codes](error-codes.md) · Core
@@ -26,11 +26,11 @@ Reference pages are tables that mirror the code at the versions on the [compatib
 * [Pro API](pro-api.md) · Pro
 * [Workflow DSL](workflow-dsl.md) · Pro · Preview
 * [Workflow lifecycle controls](workflow-lifecycle-controls.md) · Pro · Preview
-* [Worker SDKs](https://joobq-website.onrender.com/docs/reference/worker-sdk) · JoobQUI
+* [Worker SDKs](https://azutoolkit.org/docs/joobqui/develop/) · JoobQUI
 
 ## Production Ops
 
 * [Azu CLI and terminal dashboard](azu-cli-and-terminal.md) · Core · Pro
-* [CLI commands and host binaries](https://joobq-website.onrender.com/docs/reference/cli-commands) · JoobQUI
-* [HTTP API, WebSockets, metrics and webhooks](https://joobq-website.onrender.com/docs/reference/api-and-webhooks) · JoobQUI
-* [Console pages and role permissions](https://joobq-website.onrender.com/docs/reference/console-and-rbac-matrix) · JoobQUI
+* [CLI commands and host binaries](https://azutoolkit.org/docs/joobqui/reference/cli) · JoobQUI
+* [HTTP API, WebSockets, metrics and webhooks](https://azutoolkit.org/docs/joobqui/reference/rest-api) · JoobQUI
+* [Console pages and role permissions](https://azutoolkit.org/docs/joobqui/reference/roles) · JoobQUI

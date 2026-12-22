@@ -123,5 +123,5 @@ The DLQ is a Redis sorted set that grows until you purge it: `dead_letter_ttl` i
 ## Next steps
 
 - [Handle failures](../how-to/handle-failures.md): choose what to retry and what to stop.
-- [Triage, redrive and export dead letters](https://joobq-website.onrender.com/docs/how-to/triage-and-redrive-dead-letters): the console workflow.
+- [Triage, redrive and export dead letters](https://azutoolkit.org/docs/joobqui/develop/dead-letters): the console workflow.
 - [Jobs and payloads](job-lifecycle.md): the fields a dead letter keeps.

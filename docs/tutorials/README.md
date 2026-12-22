@@ -9,14 +9,14 @@ Each tutorial has one outcome and numbered steps, with the output you should see
 ## Getting Started
 
 * [Your first background job](first-background-job.md) · Core
-* [Connect to JoobQUI and recover a failed job](https://joobq-website.onrender.com/docs/tutorials/01-first-10-minutes) · Core · JoobQUI
+* [Connect to JoobQUI and recover a failed job](https://azutoolkit.org/docs/joobqui/quickstart) · Core · JoobQUI
 
 ## Advanced
 
 * [Your first Pro workflow](first-pro-workflow.md) · Pro
 * [Build a parallel workflow with the DSL](parallel-workflow-dsl.md) · Pro · Preview
-* [Build a durable workflow and saga](https://joobq-website.onrender.com/docs/tutorials/02-your-first-durable-workflow) · Pro · JoobQUI
+* [Build a durable workflow and saga](https://azutoolkit.org/docs/joobqui/develop/workflows/) · Pro · JoobQUI
 
 ## Production Ops
 
-* [Automate schedules and alerts](https://joobq-website.onrender.com/docs/tutorials/03-schedules-and-alerts) · JoobQUI
+* [Automate schedules and alerts](https://azutoolkit.org/docs/joobqui/develop/schedules) · JoobQUI

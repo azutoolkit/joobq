@@ -59,5 +59,5 @@ Every route, the health check included, needs a token. A worker with the API on 
 
 ## See also
 
-- [Security model](https://joobq-website.onrender.com/docs/explanation/security-audit-and-redaction)
+- [Security model](https://azutoolkit.org/docs/joobqui/evaluate/security)
 - [Configuration](../reference/configuration.md): every `JOOBQ_*` variable.

@@ -11,13 +11,13 @@
 [![Crystal](https://img.shields.io/badge/crystal-%3E%3D%201.22.0-black)](docs/reference/compatibility.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[Quickstart](#quickstart) • [Documentation](https://azutoolkit.org/docs/joobq/) • [Other languages, workflows, console](#beyond-crystal-sdks-workflows-and-a-console) • [joobq.io](https://www.joobq.io)
+[Quickstart](#quickstart) • [Documentation](https://azutoolkit.org/docs/joobq/) • [Other languages, workflows, console](#beyond-crystal-sdks-workflows-and-a-console)
 
 </div>
 
 ---
 
-JoobQ is the open-source core of [joobq.io](https://www.joobq.io). This shard runs jobs in any Crystal program, straight on
+This shard runs jobs in any Crystal program, straight on
 your Redis, with no server and no licence key. Durable workflows ship in the same shard (`require "joobq/pro"`); worker
 SDKs for nine more languages and an operator console build on it: see [Beyond Crystal](#beyond-crystal-sdks-workflows-and-a-console).
 
@@ -80,11 +80,11 @@ Next: the [first background job tutorial](docs/tutorials/first-background-job.md
 | You need | Use | Licence |
 | --- | --- | --- |
 | Jobs, retries, dead letters and cron in a Crystal application | This shard | MIT, free |
-| Workers in Python, TypeScript, Ruby, Go, Rust, Java, PHP, .NET or Elixir, on queues every language shares | The [JoobQ SDKs](https://www.joobq.io/languages) | SDKs are MIT; they connect to a JoobQUI server |
+| Workers in Python, TypeScript, Ruby, Go, Rust, Java, PHP, .NET or Elixir, on queues every language shares | The [JoobQ SDKs](https://azutoolkit.org/docs/joobqui/develop/) | SDKs are MIT; they connect to a JoobQUI server |
 | Durable workflows, sagas with compensation, batches, unique jobs, rate limits | [JoobQ Pro](docs/explanation/pro-features.md), in this shard: `require "joobq/pro"` | MIT, free |
-| A console for operators: live queues, dead-letter triage, roles, audit log | [JoobQUI](https://www.joobq.io/console), self-hosted on your servers | Commercial, 14-day trial without a card |
+| A console for operators: live queues, dead-letter triage, roles, audit log | [JoobQUI](https://azutoolkit.org/docs/joobqui/), self-hosted on your servers | MIT, free |
 
-[![The JoobQUI console: live throughput, latency percentiles, queues and dead letters](./joobqui-console.webp)](https://www.joobq.io/console)
+[![The JoobQUI console: live throughput, latency percentiles, queues and dead letters](./joobqui-console.webp)](https://azutoolkit.org/docs/joobqui/)
 
 *The JoobQUI console, shown with synthetic data.*
 
@@ -100,11 +100,9 @@ cargo add joobq                               # Rust
 composer require azutoolkit/joobq             # PHP
 ```
 
-Java, .NET and Elixir are in the [SDK install guide](https://www.joobq.io/docs/develop/).
+Java, .NET and Elixir are in the [SDK install guide](https://azutoolkit.org/docs/joobqui/develop/).
 
-- [Start a server and run your first worker](https://www.joobq.io/docs/quickstart.html)
-- [What is open source and what a licence adds](https://www.joobq.io/comparison)
-- [Pricing](https://www.joobq.io/pricing): one flat price per deployment; workers, accounts and jobs are not counted
+- [Start a server and run your first worker](https://azutoolkit.org/docs/joobqui/quickstart)
 
 ## Overview
 
@@ -667,7 +665,7 @@ Every route except the `/healthz` and `/readyz` probes needs an `Authorization: 
 
 This shard ships no OpenAPI document, and its server does not serve one. The [Core API reference](docs/reference/core-api.md#http-management-api) lists every route with the role it needs, and [Secure management access](docs/how-to/secure-management-access.md) shows how to turn the API on.
 
-OpenAPI is a feature of [JoobQUI](https://www.joobq.io/console), the self-hosted console, not of this shard: the console describes its own `/api/v1` API in OpenAPI 3.1 at `/api/v1/openapi.json`. That document covers the console's `/api/v1` routes, not the `/joobq/*` routes of this shard.
+OpenAPI is a feature of [JoobQUI](https://azutoolkit.org/docs/joobqui/), the self-hosted console, not of this shard: the console describes its own `/api/v1` API in OpenAPI 3.1 at `/api/v1/openapi.json`. That document covers the console's `/api/v1` routes, not the `/joobq/*` routes of this shard.
 
 ### API Endpoints
 

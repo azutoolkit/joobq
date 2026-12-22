@@ -135,6 +135,6 @@ You have run a typed job through Redis and stopped its worker cleanly. On the ma
 
 ## Next steps
 
-- [Connect to JoobQUI and recover a failed job](https://joobq-website.onrender.com/docs/tutorials/01-first-10-minutes): see the job in the console.
+- [Connect to JoobQUI and recover a failed job](https://azutoolkit.org/docs/joobqui/quickstart): see the job in the console.
 - [Jobs and payloads](../explanation/job-lifecycle.md): what the job looks like in Redis.
 - [Write and enqueue jobs](../how-to/write-and-enqueue-jobs.md): enqueue from your application.

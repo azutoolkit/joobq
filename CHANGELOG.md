@@ -10,6 +10,10 @@
   `JoobQ.shutdown` stops the heartbeat before the queues: a process that is draining is no longer listed.
   With the heartbeat a forged process also follows the concurrency an operator sets for a queue from the console
   (within 10 s, for a value set after the process started) and trims the event stream to `JOOBQ_EVENTS_MAX_BYTES`.
+- **A workflow run no longer stands still for 30 seconds when two orchestrators reach for it at once.** Claiming a run
+  puts its next look 30 s ahead, in case the process dies. An orchestrator that then found the run's lease held by
+  another left it there, while the holder could be past its last look, so a signal, a finished step or an approval
+  waited out the 30 s. The run is now looked at again after 100 ms.
 
 ## 0.9.1
 

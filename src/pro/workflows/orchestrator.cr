@@ -23,7 +23,7 @@ module JoobQPro::Workflows
     end
 
     def process(id : String) : Nil
-      return unless @store.acquire(id, @owner)
+      return @store.wake_after_lease(id) unless @store.acquire(id, @owner)
 
       begin
         decide_until_quiet(id)

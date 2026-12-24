@@ -85,6 +85,36 @@ describe "workflow engine failure modes" do
       store.acquire("w6", "b").should be_true
     end
 
+    it "keeps a run due when it is claimed while another orchestrator still holds its lease" do
+      definitions = DefinitionCache.new(store)
+      definitions.register(one_step.call)
+      store.start(one_step.call, "w9", JSON::Any.new(nil))
+      # The holder has settled the run and not released it yet when a wake-up arrives and is claimed here.
+      store.acquire("w9", "holder").should be_true
+      store.drop_ready("w9")
+      store.wake("w9")
+      orchestrator = Orchestrator.new(store, definitions)
+      orchestrator.tick.should eq(1)
+      store.load("w9").not_nil![0].step("only").status.should eq(StepStatus::Pending) # refused: the holder has it
+      store.release("w9", "holder")
+
+      eventually(2.seconds) { orchestrator.tick > 0 }.should be_true
+      store.load("w9").not_nil![0].step("only").status.should eq(StepStatus::Scheduled)
+    end
+
+    it "does not put off a wake-up that came after the refused claim, nor bring back a run that is gone" do
+      definitions = DefinitionCache.new(store)
+      store.start(one_step.call, "w10", JSON::Any.new(nil))
+      store.acquire("w10", "holder").should be_true
+      store.wake("w10", 5_i64)
+      Orchestrator.new(store, definitions).process("w10")
+      store.redis.zscore(store.key("ready"), "w10").not_nil!.to_f.should eq(5.0)
+
+      store.acquire("ghost", "holder").should be_true
+      Orchestrator.new(store, definitions).process("ghost")
+      store.redis.zscore(store.key("ready"), "ghost").should be_nil
+    end
+
     it "lets another orchestrator take over after the holder dies" do
       definitions = DefinitionCache.new(store)
       definitions.register(one_step.call)

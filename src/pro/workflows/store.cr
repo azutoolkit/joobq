@@ -28,6 +28,8 @@ module JoobQPro::Workflows
     CONFLICT_TRIES =     60
     LEASE_MS       = 15_000
     WAKE_BUMP_MS   = 30_000
+    # When a run whose lease another orchestrator held is looked at again.
+    LEASE_RETRY_MS = 100
 
     # Where a guarded write that was dropped (the run is gone) is noted, at debug level.
     GuardLog = ::Log.for("workflows.store")
@@ -257,6 +259,13 @@ module JoobQPro::Workflows
 
     def wake_unless_waiting(id : String, now : Int64 = Time.utc.to_unix_ms) : Nil
       zadd_if_run(id, key("ready"), now.to_s, id, "NX")
+    end
+
+    # For a run claimed while another orchestrator held its lease. `claim_ready` put it `WAKE_BUMP_MS` ahead, and
+    # the holder may be done with it already, so without this nobody looks at the run until then. An earlier wake-up
+    # stays; when the holder has dropped the entry, the one added here costs an empty pass.
+    def wake_after_lease(id : String, now : Int64 = Time.utc.to_unix_ms) : Nil
+      zadd_if_run(id, key("ready"), (now + LEASE_RETRY_MS).to_s, id, "LT")
     end
 
     def drop_ready(id : String) : Nil

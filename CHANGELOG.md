@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.9.2
+
 ### Fixed
 
 - **A worker started with `JoobQ.forge` shows on JoobQUI's Workers page.** `forge` now starts the worker heartbeat

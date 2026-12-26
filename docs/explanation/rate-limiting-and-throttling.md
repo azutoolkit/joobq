@@ -18,12 +18,12 @@ JoobQ has two controls for "not too fast". Core's queue throttle spaces job star
 
 ```mermaid
 flowchart LR
-  subgraph Core throttle, per process
+  subgraph Core["Core throttle, per process"]
     C1[worker] --> T{last start in this process less than period/limit ago?}
     T -->|yes| Sleep[sleep the rest] --> Run1[perform]
     T -->|no| Run1
   end
-  subgraph Pro rate limit, all processes
+  subgraph Pro["Pro rate limit, all processes"]
     P1[worker in any process] --> L{Redis window for the key has room?}
     L -->|yes| Run2[perform]
     L -->|no| Later[(delayed set, retry after the window)]
